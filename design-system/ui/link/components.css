@@ -1,0 +1,14 @@
+.link {
+	cursor: pointer;
+	text-decoration: none;
+
+	&:focus {
+		outline: hidden;
+	}
+
+	&:focus-visible {
+		outline-width: var(--outline-width-1);
+		outline-offset: var(--outline-offset-1);
+		outline-color: var(--color-ring);
+	}
+}

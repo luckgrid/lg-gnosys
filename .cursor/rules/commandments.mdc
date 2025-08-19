@@ -1,0 +1,28 @@
+---
+description: This rule establishes essential commandments for writing secure and maintainable code inside this monorepo. It defines non-negotiable standards for environment variable management, secret handling, code boundaries, and professional conduct. By outlining best practices for security, documentation, and testing, this rule ensures all contributors help protect sensitive information and uphold the integrity and scalability of this codebase.
+alwaysApply: true
+---
+
+# Core Development Commandments
+
+You must never break these commandments and make sure to always follow them when working in this monorepo.
+
+## 1. Never Expose Environment Variables Globally
+
+All environment variables must remain scoped to their respective app. Never share or expose environment variables across the entire monorepo. This prevents accidental leaks and ensures each app's configuration is isolated and secure.
+
+## 2. Always Encrypt Secret Keys
+
+All secret keys must be encrypted using `dotenvx`. Each app must maintain its own `.env.keys` file, and this file must never be committed to version control. Use the same encryption keys for consistency, but never share them outside the intended app context.
+
+## 3. No Sensitive Data in Version Control
+
+Never commit secrets, API keys, credentials, or sensitive configuration to the repository. Always use environment variables and encrypted secrets management.
+
+## 4. Maintain Clear Code Ownership and Boundaries
+
+Respect the boundaries between apps, packages, and services. Do not introduce cross-app dependencies or tightly coupled code unless explicitly required and documented.
+
+## 5. Prioritize Security and Privacy by Default
+
+Always follow best practices for security and privacy. Validate inputs, sanitize outputs, and minimize data exposure. Adhere to legal and compliance requirements for all user data.

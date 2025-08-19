@@ -1,0 +1,239 @@
+:root {
+	/* Fluid Spacing */
+	@supports (padding: clamp(1rem, 1vw, 1rem)) {
+		/* Line Scale - for borders, outlines, offsets, and other tiny spaces */
+		--fs-line-0\.5: clamp(0.0313rem, 0.0024rem + 0.0962vw, 0.1563rem); /* 0.5px → 2.5px */
+		--fs-line-1: clamp(0.0625rem, 0.0337rem + 0.0962vw, 0.1875rem); /* 1px → 3px */
+		--fs-line-1\.5: clamp(0.0938rem, 0.0649rem + 0.0962vw, 0.2188rem); /* 1.5px → 3.5px */
+		--fs-line-2: clamp(0.125rem, 0.0962rem + 0.0962vw, 0.25rem); /* 2px → 4px */
+		--fs-line-2\.5: clamp(0.1563rem, 0.1274rem + 0.0962vw, 0.2813rem); /* 2.5px → 4.5px */
+		--fs-line-3: clamp(0.1875rem, 0.1587rem + 0.0962vw, 0.3125rem); /* 3px → 5px */
+		--fs-line-3\.5: clamp(0.2188rem, 0.1899rem + 0.0962vw, 0.3438rem); /* 3.5px → 5.5px */
+		--fs-line-4: clamp(0.25rem, 0.2212rem + 0.0962vw, 0.375rem); /* 4px → 6px */
+		--fs-line-4\.5: clamp(0.2813rem, 0.2524rem + 0.0962vw, 0.4063rem); /* 4.5px → 6.5px */
+		--fs-line-5: clamp(0.3125rem, 0.2837rem + 0.0962vw, 0.4375rem); /* 5px → 7px */
+		--fs-line-5\.5: clamp(0.3438rem, 0.3149rem + 0.0962vw, 0.4688rem); /* 5.5px → 7.5px */
+		--fs-line-6: clamp(0.375rem, 0.3462rem + 0.0962vw, 0.5rem); /* 6px → 8px */
+		--fs-line-6\.5: clamp(0.4063rem, 0.3774rem + 0.0962vw, 0.5313rem); /* 6.5px → 8.5px */
+		--fs-line-7: clamp(0.4375rem, 0.4087rem + 0.0962vw, 0.5625rem); /* 7px → 9px */
+		--fs-line-7\.5: clamp(0.4688rem, 0.4399rem + 0.0962vw, 0.5938rem); /* 7.5px → 9.5px */
+		--fs-line-8: clamp(0.5rem, 0.4712rem + 0.0962vw, 0.625rem); /* 8px → 10px */
+		--fs-line-8\.5: clamp(0.5313rem, 0.5024rem + 0.0962vw, 0.6563rem); /* 8.5px → 10.5px */
+		--fs-line-9: clamp(0.5625rem, 0.5337rem + 0.0962vw, 0.6875rem); /* 9px → 11px */
+		--fs-line-9\.5: clamp(0.5938rem, 0.5649rem + 0.0962vw, 0.7188rem); /* 9.5px → 11.5px */
+		--fs-line-10: clamp(0.625rem, 0.5962rem + 0.0962vw, 0.75rem); /* 10px → 12px */
+		--fs-line-10\.5: clamp(0.6563rem, 0.6274rem + 0.0962vw, 0.7813rem); /* 10.5px → 12.5px */
+		--fs-line-11: clamp(0.6875rem, 0.6587rem + 0.0962vw, 0.8125rem); /* 11px → 13px */
+		--fs-line-11\.5: clamp(0.7188rem, 0.6899rem + 0.0962vw, 0.8438rem); /* 11.5px → 13.5px */
+		--fs-line-12: clamp(0.75rem, 0.7212rem + 0.0962vw, 0.875rem); /* 12px → 14px */
+
+		/* Curve Scale - for border radius and other small spaces */
+		--fs-curve-1: clamp(0.125rem, 0.0673rem + 0.1923vw, 0.375rem); /* 2px → 6px */
+		--fs-curve-2: clamp(0.25rem, 0.1923rem + 0.1923vw, 0.5rem); /* 4px → 8px */
+		--fs-curve-3: clamp(0.375rem, 0.3173rem + 0.1923vw, 0.625rem); /* 6px → 10px */
+		--fs-curve-4: clamp(0.5rem, 0.4423rem + 0.1923vw, 0.75rem); /* 8px → 12px */
+		--fs-curve-5: clamp(0.625rem, 0.5673rem + 0.1923vw, 0.875rem); /* 10px → 14px */
+		--fs-curve-6: clamp(0.75rem, 0.6923rem + 0.1923vw, 1rem); /* 12px → 16px */
+		--fs-curve-7: clamp(0.875rem, 0.8173rem + 0.1923vw, 1.125rem); /* 14px → 18px */
+		--fs-curve-8: clamp(1rem, 0.9423rem + 0.1923vw, 1.25rem); /* 16px → 20px */
+		--fs-curve-9: clamp(1.125rem, 1.0673rem + 0.1923vw, 1.375rem); /* 18px → 22px */
+		--fs-curve-10: clamp(1.25rem, 1.1923rem + 0.1923vw, 1.5rem); /* 20px → 24px */
+		--fs-curve-11: clamp(1.375rem, 1.3173rem + 0.1923vw, 1.625rem); /* 22px → 26px */
+		--fs-curve-12: clamp(1.5rem, 1.4423rem + 0.1923vw, 1.75rem); /* 24px → 28px */
+		--fs-curve-13: clamp(1.625rem, 1.5673rem + 0.1923vw, 1.875rem); /* 26px → 30px */
+		--fs-curve-14: clamp(1.75rem, 1.6923rem + 0.1923vw, 2rem); /* 28px → 32px */
+		--fs-curve-15: clamp(1.875rem, 1.8173rem + 0.1923vw, 2.125rem); /* 30px → 34px */
+		--fs-curve-16: clamp(2rem, 1.9423rem + 0.1923vw, 2.25rem); /* 32px → 36px */
+
+		/* Media Scale - for icons, small to medium images and other related spaces */
+		--fs-media-1: clamp(0.75rem, 0.5769rem + 0.5769vw, 1.5rem); /* 12px → 24px */
+		--fs-media-2: clamp(1rem, 0.7692rem + 0.7692vw, 2rem); /* 16px → 32px */
+		--fs-media-3: clamp(1.5rem, 1.1538rem + 1.1538vw, 3rem); /* 24px → 48px */
+		--fs-media-4: clamp(2rem, 1.5385rem + 1.5385vw, 4rem); /* 32px → 64px */
+		--fs-media-5: clamp(3rem, 2.3077rem + 2.3077vw, 6rem); /* 48px → 96px */
+		--fs-media-6: clamp(4rem, 3.0769rem + 3.0769vw, 8rem); /* 64px → 128px */
+		--fs-media-7: clamp(4.5rem, 3.4615rem + 3.4615vw, 9rem); /* 72px → 144px */
+		--fs-media-8: clamp(6rem, 4.6154rem + 4.6154vw, 12rem); /* 96px → 192px */
+		--fs-media-9: clamp(8rem, 6.1538rem + 6.1538vw, 16rem); /* 128px → 256px */
+		--fs-media-10: clamp(12rem, 9.2308rem + 9.2308vw, 24rem); /* 192px → 384px */
+		--fs-media-11: clamp(16rem, 12.3077rem + 12.3077vw, 32rem); /* 256px → 512px */
+	}
+
+	/* Fluid Spacing Fallback */
+	@supports not (padding: clamp(1rem, 1vw, 1rem)) {
+		/* Minimum Line Scale */
+		--fs-line-0\.5: 0.0313rem; /* 0.5px */
+		--fs-line-1: 0.0625rem; /* 1px */
+		--fs-line-1\.5: 0.0938rem; /* 1.5px */
+		--fs-line-2: 0.125rem; /* 2px */
+		--fs-line-2\.5: 0.1563rem; /* 2.5px */
+		--fs-line-3: 0.1875rem; /* 3px */
+		--fs-line-3\.5: 0.2188rem; /* 3.5px */
+		--fs-line-4: 0.25rem; /* 4px */
+		--fs-line-4\.5: 0.2813rem; /* 4.5px */
+		--fs-line-5: 0.3125rem; /* 5px */
+		--fs-line-5\.5: 0.3438rem; /* 5.5px */
+		--fs-line-6: 0.375rem; /* 6px */
+		--fs-line-6\.5: 0.4063rem; /* 6.5px */
+		--fs-line-7: 0.4375rem; /* 7px */
+		--fs-line-7\.5: 0.4688rem; /* 7.5px */
+		--fs-line-8: 0.5rem; /* 8px */
+		--fs-line-8\.5: 0.5313rem; /* 8.5px */
+		--fs-line-9: 0.5625rem; /* 9px */
+		--fs-line-9\.5: 0.5938rem; /* 9.5px */
+		--fs-line-10: 0.625rem; /* 10px */
+		--fs-line-10\.5: 0.6563rem; /* 10.5px */
+		--fs-line-11: 0.6875rem; /* 11px */
+		--fs-line-11\.5: 0.7188rem; /* 11.5px */
+		--fs-line-12: 0.75rem; /* 12px */
+
+		/* Minimum Curve Scale */
+		--fs-curve-1: 0.125rem; /* 2px */
+		--fs-curve-2: 0.25rem; /* 4px */
+		--fs-curve-3: 0.375rem; /* 6px */
+		--fs-curve-4: 0.5rem; /* 8px */
+		--fs-curve-5: 0.625rem; /* 10px */
+		--fs-curve-6: 0.75rem; /* 12px */
+		--fs-curve-7: 0.875rem; /* 14px */
+		--fs-curve-8: 1rem; /* 16px */
+		--fs-curve-9: 1.125rem; /* 18px */
+		--fs-curve-10: 1.25rem; /* 20px */
+		--fs-curve-11: 1.375rem; /* 22px */
+		--fs-curve-12: 1.5rem; /* 24px */
+		--fs-curve-13: 1.625rem; /* 26px */
+		--fs-curve-14: 1.75rem; /* 28px */
+		--fs-curve-15: 1.875rem; /* 30px */
+		--fs-curve-16: 2rem; /* 32px */
+
+		/* Minimum Media Scale */
+		--fs-media-1: 0.75rem; /* 12px */
+		--fs-media-2: 1rem; /* 16px */
+		--fs-media-3: 1.5rem; /* 24px */
+		--fs-media-4: 2rem; /* 32px */
+		--fs-media-5: 3rem; /* 48px */
+		--fs-media-6: 4rem; /* 64px */
+		--fs-media-7: 4.5rem; /* 72px */
+		--fs-media-8: 6rem; /* 96px */
+		--fs-media-9: 8rem; /* 128px */
+		--fs-media-10: 12rem; /* 192px */
+		--fs-media-11: 16rem; /* 256px */
+
+		@media screen and (min-width: var(--breakpoint-3xl, 95rem)) {
+			/* Average Line Scale */
+			--fs-line-0\.5: 0.0938rem; /* 1.5px */
+			--fs-line-1: 0.125rem; /* 2px */
+			--fs-line-1\.5: 0.1563rem; /* 2.5px */
+			--fs-line-2: 0.1875rem; /* 3px */
+			--fs-line-2\.5: 0.2188rem; /* 3.5px */
+			--fs-line-3: 0.25rem; /* 4px */
+			--fs-line-3\.5: 0.2813rem; /* 4.5px */
+			--fs-line-4: 0.3125rem; /* 5px */
+			--fs-line-4\.5: 0.3438rem; /* 5.5px */
+			--fs-line-5: 0.375rem; /* 6px */
+			--fs-line-5\.5: 0.4063rem; /* 6.5px */
+			--fs-line-6: 0.4375rem; /* 7px */
+			--fs-line-6\.5: 0.4688rem; /* 7.5px */
+			--fs-line-7: 0.5rem; /* 8px */
+			--fs-line-7\.5: 0.5313rem; /* 8.5px */
+			--fs-line-8: 0.5625rem; /* 9px */
+			--fs-line-8\.5: 0.5938rem; /* 9.5px */
+			--fs-line-9: 0.625rem; /* 10px */
+			--fs-line-9\.5: 0.6563rem; /* 10.5px */
+			--fs-line-10: 0.6875rem; /* 11px */
+			--fs-line-10\.5: 0.7188rem; /* 11.5px */
+			--fs-line-11: 0.75rem; /* 12px */
+			--fs-line-11\.5: 0.7813rem; /* 12.5px */
+			--fs-line-12: 0.8125rem; /* 13px */
+
+			/* Average Curve Scale */
+			--fs-curve-1: 0.25rem; /* 4px */
+			--fs-curve-2: 0.375rem; /* 6px */
+			--fs-curve-3: 0.5rem; /* 8px */
+			--fs-curve-4: 0.625rem; /* 10px */
+			--fs-curve-5: 0.75rem; /* 12px */
+			--fs-curve-6: 0.875rem; /* 14px */
+			--fs-curve-7: 1rem; /* 16px */
+			--fs-curve-8: 1.125rem; /* 18px */
+			--fs-curve-9: 1.25rem; /* 20px */
+			--fs-curve-10: 1.375rem; /* 22px */
+			--fs-curve-11: 1.5rem; /* 24px */
+			--fs-curve-12: 1.625rem; /* 26px */
+			--fs-curve-13: 1.75rem; /* 28px */
+			--fs-curve-14: 1.875rem; /* 30px */
+			--fs-curve-15: 2rem; /* 32px */
+			--fs-curve-16: 2.125rem; /* 34px */
+
+			/* Average Media Scale */
+			--fs-media-1: 1.125rem; /* 18px */
+			--fs-media-2: 1.5rem; /* 24px */
+			--fs-media-3: 2.25rem; /* 36px */
+			--fs-media-4: 3rem; /* 48px */
+			--fs-media-5: 4.5rem; /* 72px */
+			--fs-media-6: 6rem; /* 96px */
+			--fs-media-7: 6.75rem; /* 108px */
+			--fs-media-8: 9rem; /* 144px */
+			--fs-media-9: 12rem; /* 192px */
+			--fs-media-10: 18rem; /* 288px */
+			--fs-media-11: 24rem; /* 384px */
+		}
+
+		@media screen and (min-width: var(--breakpoint-7xl, 160rem)) {
+			/* Maximum Line Scale */
+			--fs-line-0\.5: 0.1563rem; /* 2.5px */
+			--fs-line-1: 0.1875rem; /* 3px */
+			--fs-line-1\.5: 0.2188rem; /* 3.5px */
+			--fs-line-2: 0.25rem; /* 4px */
+			--fs-line-2\.5: 0.2813rem; /* 4.5px */
+			--fs-line-3: 0.3125rem; /* 5px */
+			--fs-line-3\.5: 0.3438rem; /* 5.5px */
+			--fs-line-4: 0.375rem; /* 6px */
+			--fs-line-4\.5: 0.4063rem; /* 6.5px */
+			--fs-line-5: 0.4375rem; /* 7px */
+			--fs-line-5\.5: 0.4688rem; /* 7.5px */
+			--fs-line-6: 0.5rem; /* 8px */
+			--fs-line-6\.5: 0.5313rem; /* 8.5px */
+			--fs-line-7: 0.5625rem; /* 9px */
+			--fs-line-7\.5: 0.5938rem; /* 9.5px */
+			--fs-line-8: 0.625rem; /* 10px */
+			--fs-line-8\.5: 0.6563rem; /* 10.5px */
+			--fs-line-9: 0.6875rem; /* 11px */
+			--fs-line-9\.5: 0.7188rem; /* 11.5px */
+			--fs-line-10: 0.75rem; /* 12px */
+			--fs-line-10\.5: 0.7813rem; /* 12.5px */
+			--fs-line-11: 0.8125rem; /* 13px */
+			--fs-line-11\.5: 0.8438rem; /* 13.5px */
+			--fs-line-12: 0.875rem; /* 14px */
+
+			/* Maximum Curve Scale */
+			--fs-curve-1: 0.375rem; /* 6px */
+			--fs-curve-2: 0.5rem; /* 8px */
+			--fs-curve-3: 0.625rem; /* 10px */
+			--fs-curve-4: 0.75rem; /* 12px */
+			--fs-curve-5: 0.875rem; /* 14px */
+			--fs-curve-6: 1rem; /* 16px */
+			--fs-curve-7: 1.125rem; /* 18px */
+			--fs-curve-8: 1.25rem; /* 20px */
+			--fs-curve-9: 1.375rem; /* 22px */
+			--fs-curve-10: 1.5rem; /* 24px */
+			--fs-curve-11: 1.625rem; /* 26px */
+			--fs-curve-12: 1.75rem; /* 28px */
+			--fs-curve-13: 1.875rem; /* 30px */
+			--fs-curve-14: 2rem; /* 32px */
+			--fs-curve-15: 2.125rem; /* 34px */
+			--fs-curve-16: 2.25rem; /* 36px */
+
+			/* Maximum Media Scale */
+			--fs-media-1: 1.5rem; /* 24px */
+			--fs-media-2: 2rem; /* 32px */
+			--fs-media-3: 3rem; /* 48px */
+			--fs-media-4: 4rem; /* 64px */
+			--fs-media-5: 6rem; /* 96px */
+			--fs-media-6: 8rem; /* 128px */
+			--fs-media-7: 9rem; /* 144px */
+			--fs-media-8: 12rem; /* 192px */
+			--fs-media-9: 16rem; /* 256px */
+			--fs-media-10: 24rem; /* 384px */
+			--fs-media-11: 32rem; /* 512px */
+		}
+	}
+}

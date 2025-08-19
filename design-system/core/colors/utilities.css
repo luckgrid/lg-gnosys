@@ -1,0 +1,22 @@
+@utility color-* {
+  --alpha: calc(--modifier(integer, number) * 1%);
+  --color: --value(--color-*, [*]);
+  --color: --modifier(--color-*, [*]);
+
+  outline-color: --alpha(
+    oklch(from var(--color) calc(l * 0.8) c h) /
+    var(--alpha, 100%)
+  );
+  outline-color: --value(--color- * -ring, --color- * -border);
+  outline-color: --modifier(--color- * -ring, --color- * -border);
+  border-color: --alpha(
+    oklch(from var(--color) calc(l * 0.8) c h) /
+    var(--alpha, 100%)
+  );
+  border-color: --value(--color- * -border);
+  border-color: --modifier(--color- * -border);
+  background-color: --alpha(--value(--color-*, [*]) / var(--alpha, 100%));
+  color: oklch(from --value(--color-*, [*]) calc(l + (100% + l) / 2) c h);
+  color: --value(--color- * -foreground);
+  color: --modifier(--color-*-foreground, --color-*, [*]);
+}

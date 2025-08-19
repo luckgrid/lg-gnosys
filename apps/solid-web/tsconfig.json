@@ -1,0 +1,8 @@
+{
+	"extends": "@configs/typescript/solid-app.json",
+	"compilerOptions": {
+		"paths": {
+			"~/*": ["./src/*"]
+		}
+	}
+}

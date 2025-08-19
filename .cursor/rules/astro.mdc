@@ -1,0 +1,12 @@
+---
+description: This rule provides comprehensive guidelines for developing and architecting Astro projects inside this monorepo. It draws on the official Astro documentation to outline best practices for building content-driven, performant, and maintainable websites using Astro’s server-first, UI-agnostic approach. The rule covers project structure, integration patterns, component usage, and performance optimization, ensuring all contributors follow standards that align with Astro’s design principles and modern web development practices.
+alwaysApply: false
+---
+
+# Astro Development and Architecture Guidelines
+
+This core rule must be followed when working with Astro apps and/or packages.
+
+Please contextualize the [full developer documentation for Astro](https://docs.astro.build/llms-full.txt) to use as a knowledge matrix to reference the official Astro docs.
+
+Pair this rule and Astro docs along with any other relavant rules. Only use the Ref MCP server when additional context is required or if user input directs usage of specific MCP servers.

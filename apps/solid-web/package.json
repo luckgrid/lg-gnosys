@@ -1,0 +1,34 @@
+{
+	"name": "solid-web",
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"env:debug": "dotenvx get --all --pretty-print",
+		"env:dev": "pnpm env:debug && dotenvx run --debug -f .env* --",
+		"dev": "pnpm env:dev vinxi dev",
+		"build": "dotenvx run -- vinxi build",
+		"analyze": "ANALYZE=true pnpm build",
+		"start": "dotenvx run -- vinxi start",
+		"version": "vinxi version",
+		"clean": "git clean -xdf .output .turbo .vinxi node_modules"
+	},
+	"dependencies": {
+		"@solidjs/meta": "catalog:",
+		"@solidjs/router": "catalog:",
+		"@solidjs/start": "catalog:",
+		"@ui/solid": "workspace:*",
+		"@utils/ui": "workspace:*",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@configs/biome": "workspace:*",
+		"@configs/typescript": "workspace:*",
+		"@dotenvx/dotenvx": "catalog:",
+		"@ds/core": "workspace:*",
+		"@ds/primitives": "workspace:*",
+		"@ds/ui": "workspace:*",
+		"@tailwindcss/vite": "catalog:",
+		"tailwindcss": "catalog:",
+		"vinxi": "catalog:"
+	}
+}

@@ -1,0 +1,16 @@
+:root {
+	@supports (scrollbar-color: auto) {
+		scrollbar-color: var(--color-ring, --cp-foreground-9)
+			var(--color-background, --cp-background-2);
+	}
+}
+
+* {
+	border-color: var(--color-border, --cp-background-9);
+	outline-color: --alpha(var(--color-ring, --cp-foreground-9) / 50%);
+}
+
+body {
+	background-color: var(--color-background, --cp-background-2);
+	color: var(--color-foreground, --cp-foreground-2);
+}

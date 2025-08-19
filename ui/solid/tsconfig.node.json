@@ -1,0 +1,13 @@
+{
+  "extends": "@configs/typescript/solid-lib.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "composite": true,
+    "esModuleInterop": true,
+    "incremental": true,
+    "skipLibCheck": true
+  },
+  "include": ["vite.config.ts"]
+}

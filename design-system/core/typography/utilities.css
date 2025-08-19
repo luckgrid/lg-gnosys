@@ -1,0 +1,174 @@
+@utility typography-doc {
+	& :where(h1, h2, h3, h4, h5, h6, label, figcaption, th) {
+		text-wrap: balance;
+	}
+
+	& :where(p, li, td, small) {
+		text-wrap: pretty;
+	}
+
+	& :where(h1) {
+		font-size: var(--text-heading);
+		font-weight: var(--text-heading--font-weight);
+		line-height: var(--text-heading--line-height);
+		letter-spacing: var(--text-heading--letter-spacing);
+	}
+
+	& :where(h2) {
+		font-size: var(--text-subtitle);
+		font-weight: var(--text-subtitle--font-weight);
+		line-height: var(--text-subtitle--line-height);
+		letter-spacing: var(--text-subtitle--letter-spacing);
+	}
+
+	& :where(h3) {
+		font-size: var(--text-subheading);
+		font-weight: var(--text-subheading--font-weight);
+		line-height: var(--text-subheading--line-height);
+		letter-spacing: var(--text-subheading--letter-spacing);
+	}
+
+	& :where(h4) {
+		font-size: var(--text-lead);
+		font-weight: var(--text-lead--font-weight);
+		line-height: var(--text-lead--line-height);
+		letter-spacing: var(--text-lead--letter-spacing);
+	}
+
+	& :where(h5, h6) {
+		font-size: var(--text-body);
+		font-weight: var(--text-body--font-weight);
+		line-height: var(--text-body--line-height);
+		letter-spacing: var(--text-body--letter-spacing);
+	}
+
+	& :where(li) {
+		font-size: var(--text-label);
+	}
+
+	& :where(a) {
+		text-decoration: underline;
+	}
+}
+
+/* NOTE: Experimental work in progress - DO NOT USE IN PRODUCTION */
+
+@utility ts-* {
+	--min-text: --value(integer, number);
+	--max-text: --modifier(integer, number);
+	--min-text-ts: 1.25;
+	--max-text-ts: 1.333;
+	--min-text-vp: 480; /* 30rem */
+	--max-text-vp: 2560; /* 160rem */
+
+	/* Calculate the fluid typescale */
+	--ts-scale-diff: calc(var(--max-text-ts) - var(--min-text-ts));
+	--ts-vp-diff: calc(var(--max-text-vp) - var(--min-text-vp));
+
+	/* Calculate the viewport unit multiplier */
+	--ts-vi-multiplier: calc(
+		(var(--max-text) - var(--min-text)) /
+		var(--ts-vp-diff)
+	);
+
+	/* Calculate the base offset */
+	--ts-base-offset: calc(
+		var(--min-text) -
+		(var(--ts-vi-multiplier) * var(--min-text-vp))
+	);
+
+	/* Calculate font sizes in rem */
+	--ts-min-font-size: calc(var(--min-text) / 16 * 1rem);
+	--ts-max-font-size: calc(var(--max-text) / 16 * 1rem);
+
+	@supports (font-size: clamp(1rem, 1vi, 1rem)) {
+		font-size: clamp(
+			var(--ts-min-font-size),
+			calc(
+				(var(--ts-vi-multiplier) * 100vi) +
+				(var(--ts-base-offset) / 16 * 1rem)
+			),
+			var(--ts-max-font-size)
+		);
+	}
+
+	@supports not (font-size: clamp(1rem, 1vi, 1rem)) {
+		font-size: var(--ts-min-font-size);
+
+		@media screen and (min-width: var(--breakpoint-sm)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 640 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-md)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 768 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-lg)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 1024 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-xl)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 1280 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-2xl)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 1440 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-3xl)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 1520 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-4xl)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 1680 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-5xl)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 1920 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-6xl)) {
+			font-size: calc(
+				(var(--ts-vi-multiplier) * 2240 + var(--ts-base-offset)) /
+				16 *
+				1rem
+			);
+		}
+
+		@media screen and (min-width: var(--breakpoint-7xl)) {
+			font-size: var(--ts-max-font-size);
+		}
+	}
+}

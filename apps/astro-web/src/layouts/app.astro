@@ -1,0 +1,23 @@
+---
+import "~/styles/app.css";
+
+import { Seo } from "astro-seo-meta";
+
+import { AppFooter, AppHeader } from "~/components/layout/app";
+
+const { seo } = Astro.props;
+
+// TODO:
+// - setup base seo for app layouts: https://github.com/codiume/orbit/tree/main/packages/astro-seo-meta
+---
+
+<html lang="en">
+	<head>
+		<Seo icon="/favicon.svg" {...seo} />
+	</head>
+	<body>
+		<AppHeader />
+		<slot />
+		<AppFooter />
+	</body>
+</html>

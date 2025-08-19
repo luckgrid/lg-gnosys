@@ -1,0 +1,28 @@
+{
+	"name": "@ds/ui",
+	"version": "0.0.0",
+	"type": "module",
+	"sideEffects": [
+		"**/*.css"
+	],
+	"scripts": {
+		"clean": "git clean -xdf .turbo dist node_modules"
+	},
+	"devDependencies": {
+		"tailwindcss": "catalog:"
+	},
+	"peerDependencies": {
+		"tailwindcss": "catalog:"
+	},
+	"peerDependenciesMeta": {
+		"tailwindcss": {
+			"optional": true
+		}
+	},
+	"exports": {
+		"./*.css": [
+			"./*.css",
+			"./**/*.css"
+		]
+	}
+}

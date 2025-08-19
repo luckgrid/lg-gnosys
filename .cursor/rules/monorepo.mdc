@@ -1,0 +1,455 @@
+---
+description: High-level guidelines for building high-performance monorepos with Turborepo and pnpm. Covers workspace architecture, task orchestration, intelligent caching, and modern development workflows for scalable, maintainable repositories that grow with your team.
+alwaysApply: false
+---
+
+# Monorepo Development with Turborepo and pnpm
+
+Essential guidelines for building modern, high-performance monorepos using Turborepo's task orchestration and pnpm's workspace management. Apply this rule when configuring monorepo architecture, pipeline optimization, or workspace tooling.
+
+## Reference Documentation
+
+For implementation details and API changes, consult the [official Turborepo LLM documentation](https://turborepo.com/llms.txt). Use the Ref MCP server for additional context on specific pnpm or Turborepo features not covered here.
+
+Combine this rule with framework-specific and workspace-specific rules for comprehensive guidance.
+
+## Core Principles
+
+### Workspace-First Architecture
+
+- **Package Manager Workspaces**: Build on top of package manager workspace conventions (pnpm, npm, yarn)
+- **Package Graph**: Leverage internal dependencies to create automatic task ordering
+- **Framework Agnostic**: Work with any framework, library, or tooling
+- **Incremental Adoption**: Can be added to existing repositories with minimal changes
+
+### High-Performance Builds
+
+- **Parallelization**: Run tasks in parallel across packages when safe
+- **Intelligent Caching**: Never do the same work twice with local and remote caching
+- **Dependency-Aware**: Understand package relationships for optimal execution order
+- **Selective Execution**: Only run tasks on packages that have changed
+
+## Project Structure and Workspace Configuration
+
+### Directory Structure
+
+```text
+lg-gnosys/
+  ├── apps/                    # Applications (deployable)
+  │   ├── astro-web/
+  │   ├── next-web/
+  │   └── solid-web/
+  ├── configs/                 # Development configs and tools
+  │   ├── biome/
+  │   ├── env/
+  │   └── typescript/
+  ├── design-system/           # Design System styles and configs (publishable)
+  │   ├── core/
+  │   ├── primitives/
+  │   ├── themes/
+  │   └── ui/
+  ├── packages/                # Shared libraries and modular patterns (publishable)
+  │   ├── ai/
+  │   └── analytics/
+  ├── services/                # API layers for external and internal backend services
+  │   ├── airtable/
+  │   ├── printify/
+  │   └── stripe/
+  ├── turbo/                   # Config and temlates for turborepo code generation
+  │   └── generators/
+  ├── ui/                      # UI component libraries with Design System integration
+  │   ├── astro/
+  │   ├── data-star/
+  │   ├── react/
+  │   └── solid/
+  ├── utils/                   # Common utility functions used for ui, data formatting, forms, etc...
+  │   ├── app/
+  │   ├── format/
+  │   └── ui/
+  ├── turbo.json               # Turborepo configuration
+  ├── package.json             # Root package.json
+  └── pnpm-workspace.yaml      # pnpm workspace definition
+```
+
+### Workspace Definition
+
+**pnpm-workspace.yaml:**
+
+```yaml
+packages:
+  - "apps/*"
+  - "configs/*"
+  - "design-system/*"
+  - "packages/*"
+  - "services/*"
+  - "ui/*"
+  - "utils/*"
+```
+
+**Root package.json essentials:**
+
+```json
+{
+  "name": "lg-gnosys",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=22.11.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "clean": "git clean -xdf .turbo node_modules",
+    "clean:i": "turbo run clean && rm -rf pnpm-lock.yaml && pnpm i"
+  },
+  "devDependencies": {
+    "@turbo/gen": "^2.5.5",
+    "turbo": "^2.5.5",
+    "typescript": "catalog:"
+  }
+}
+```
+
+## Turborepo Configuration Patterns
+
+### Basic Task Configuration
+
+```json
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "clean": {
+      "cache": false
+    },
+    "//#clean": {
+      "cache": false
+    }
+  },
+  "globalDependencies": ["**/.env.*local"],
+  "globalPassThroughEnv": [
+    "ANALYZE",
+    "CI",
+    "HOST",
+    "PORT",
+    "SOURCE_COMMIT",
+    "NODE_ENV",
+    "npm_lifecycle_event"
+  ]
+}
+```
+
+### Task Dependency Patterns
+
+- **`^build`**: Run build task in dependencies first
+- **`build`**: Run build task in same package first
+- **`utils#build`**: Run specific task in specific package first
+- **`[]`**: No dependencies, run in parallel
+
+### Caching Strategy
+
+- **Outputs**: Cache build artifacts, coverage reports, and compiled assets
+- **Inputs**: Use `$TURBO_DEFAULT$` plus specific file patterns
+- **Global Dependencies**: `.env`, `tsconfig.json`, and other root-level config files
+- **Environment Variables**: Include in `env` and `globalEnv` for proper hashing
+
+## Package Management with pnpm
+
+### Dependency Installation
+
+- **Install where used**: Dependencies should be installed in packages that use them
+- **Catalog protocol**: Use `catalog:` for shared dependencies, configured inside `pnpm-workspace.yaml`
+- **Workspace protocol**: Use `workspace:*` for internal dependencies
+- **Version alignment**: Keep dependencies consistent across packages when needed using catalog
+
+```json
+{
+  "dependencies": {
+    "@ui/solid": "workspace:*",
+    "sharp": "^0.34.3",
+    "solid-js": "catalog:"
+  }
+}
+```
+
+### Internal Package Patterns
+
+- **Just-in-Time**: Export TypeScript directly, compiled by consumers
+- **Compiled**: Pre-compile packages with build tools
+- **Publishable**: Fully configured for npm registry publishing
+
+## Development Workflow Best Practices
+
+### Task Execution
+
+```bash
+# Run tasks across all packages
+pnpm turbo build
+
+# Filter to specific packages
+pnpm turbo build --filter=solid-web
+
+# Include dependencies
+pnpm turbo build --filter=solid-web...
+
+# Include dependents
+pnpm turbo build --filter=...@ui/solid
+
+# Use affected packages
+pnpm turbo build --affected
+```
+
+### Local Development
+
+```bash
+# Start development servers
+pnpm turbo dev
+
+# Watch mode with dependency awareness
+pnpm turbo watch dev
+
+# Filter for specific app and its dependencies
+pnpm turbo dev --filter=solid-web
+```
+
+### CI/CD Integration
+
+```bash
+# Build everything with remote caching
+pnpm turbo build --cache=local:rw,remote:rw
+
+# Test only affected packages
+pnpm turbo test --affected
+
+# Lint with maximum parallelization
+pnpm turbo lint --concurrency=100%
+```
+
+## Caching and Performance
+
+### Local Caching
+
+- **Cache Directory**: `.turbo/cache` (add to `.gitignore`)
+- **Task Outputs**: Define specific file patterns to cache
+- **Input Optimization**: Use precise input patterns to improve cache hit ratios
+
+### Remote Caching
+
+- **Zero Configuration**: Works automatically with Vercel
+- **Self-Hosted**: Use custom Remote Cache implementations
+- **Team Sharing**: Share cache across developers and CI/CD
+
+**Environment Variables for Remote Cache:**
+
+```bash
+TURBO_TOKEN=your-token
+TURBO_TEAM=your-team-slug
+```
+
+### Cache Optimization
+
+- **Granular Inputs**: Define specific file patterns per task
+- **Output Exclusions**: Exclude cache directories and temporary files
+- **Environment Awareness**: Include relevant environment variables in hashes
+
+## Advanced Configuration
+
+### Package-Specific Overrides
+
+Use Package Configurations for specialized task behavior:
+
+```json
+// apps/solid-web/turbo.json
+{
+  "$schema": "https://turborepo.org/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "env": ["APP_*", "DOTENV_*", "SERVICE_*"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".vinxi/**"]
+    },
+    "dev": {
+      "env": ["APP_*", "DOTENV_*", "SERVICE_*"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "persistent": true
+    },
+    "start": {
+      "env": ["APP_*", "DOTENV_*", "SERVICE_*"],
+      "persistent": true
+    }
+  }
+}
+```
+
+### Multi-Language Support
+
+```json
+{
+  "tasks": {
+    "build:rust": {
+      "outputs": ["target/release/**"]
+    },
+    "build:node": {
+      "dependsOn": ["^build:node"],
+      "outputs": ["dist/**"]
+    }
+  }
+}
+```
+
+### Long-Running Tasks
+
+```json
+{
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "with": ["api#dev"]
+    }
+  }
+}
+```
+
+## Environment Variable Management
+
+### Task-Level Variables
+
+```json
+{
+  "tasks": {
+    "build": {
+      "env": ["API_URL", "DATABASE_URL"],
+      "passThroughEnv": ["NODE_ENV"]
+    }
+  }
+}
+```
+
+### Global Variables
+
+- Always use `globalPassThroughEnv` for global concerns.
+- Never use `globalEnv` for security reasons.
+- Each app should handle it's own environment variables.
+
+```json
+{
+  "globalEnv": [],
+  "globalPassThroughEnv": [
+    "ANALYZE",
+    "CI",
+    "COOLIFY_*",
+    "HOST",
+    "PORT",
+    "SOURCE_COMMIT",
+    "NODE_ENV",
+    "npm_lifecycle_event"
+  ]
+}
+```
+
+### Framework Integration
+
+Turborepo automatically includes framework-specific environment variables:
+
+- Next.js: `NEXT_PUBLIC_*`
+- Vite: `VITE_*`
+- Create React App: `REACT_APP_*`
+
+## Troubleshooting and Optimization
+
+### Common Issues
+
+- **Cache Misses**: Check input patterns and environment variables
+- **Slow Builds**: Optimize task dependencies and parallelization
+- **Inconsistent Behavior**: Ensure `packageManager` field is set
+
+### Debugging Tools
+
+```bash
+# Dry run to see execution plan
+pnpm turbo build --dry
+
+# Generate task graph visualization
+pnpm turbo build --graph
+
+# Analyze run with summary
+pnpm turbo build --summarize
+
+# Verbose logging
+pnpm turbo build --verbosity=2
+
+# Profile performance
+pnpm turbo build --profile=profile.json
+```
+
+### Performance Optimization
+
+- **Concurrency Control**: Adjust `--concurrency` based on available resources
+- **Task Filtering**: Use `--filter` to run only necessary tasks
+- **Input Optimization**: Fine-tune input patterns to reduce false cache misses
+- **Output Minimization**: Only cache necessary build artifacts
+
+## Security and Best Practices
+
+### Environment Variable Security
+
+- Use `passThroughEnv` for variables needed at runtime but not for hashing
+- Never commit secrets to `turbo.json`, use `dotenvx` to encrypt them first.
+- Use different environment configurations per environment
+
+### Dependency Management
+
+- Regular dependency updates across workspace
+- Consistent version management
+- Security scanning across all packages
+
+### Code Organization
+
+- Clear package boundaries and responsibilities
+- Minimal cross-package file references
+- Proper internal package versioning
+
+## Integration Patterns
+
+### CI/CD Pipeline
+
+```yaml
+# Example GitHub Actions integration
+- name: Build and Test
+  run: |
+    pnpm install --frozen-lockfile
+    pnpm turbo build test --cache=local:rw,remote:rw
+  env:
+    TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+    TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+```
+
+### Docker Integration
+
+```dockerfile
+# Use turbo prune for optimized Docker builds
+RUN pnpm turbo prune --docker web
+COPY --from=pruner /app/out/json/ .
+RUN pnpm install --frozen-lockfile
+COPY --from=pruner /app/out/full/ .
+RUN pnpm turbo build --filter=web
+```
+
+### IDE Integration
+
+- Use Turborepo LSP for enhanced editor support
+- Configure workspace-aware TypeScript settings
+- Set up debugging configurations for monorepo structure
+
+This rule ensures consistent, performant, and maintainable monorepo development practices across all projects using Turborepo and pnpm.

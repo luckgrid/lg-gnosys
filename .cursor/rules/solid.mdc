@@ -1,0 +1,168 @@
+---
+description: High-level guidelines for developing with SolidJS core library. Focuses on reactive primitives, component patterns, and framework interoperability for building UI components that work seamlessly across Solid Start and Astro applications.
+alwaysApply: false
+---
+
+# SolidJS Core Development Guidelines
+
+This rule provides essential best practices for building with SolidJS core library. Components and patterns following these guidelines integrate seamlessly with [Solid Start](https://docs.solidjs.com/solid-start/) and [Astro](https://docs.astro.build/). Apply alongside other relevant workspace rules.
+
+## Reactive State Management
+
+- **Signals First**: Use `createSignal()` for reactive state - components run once, signals update the DOM
+- **Derived State**: Use `createMemo()` for computed values and expensive calculations
+- **Side Effects**: Use `createEffect()` for DOM interactions and external subscriptions
+- **Async Data**: Use `createResource()` for data fetching and async operations
+- **Lifecycle**: Use `onMount()` and `onCleanup()` for setup and teardown
+
+```typescript
+// ✅ Reactive patterns
+const [count, setCount] = createSignal(0);
+const doubled = createMemo(() => count() * 2);
+
+createEffect(() => {
+  console.log(`Count: ${count()}`);
+});
+```
+
+## Component Architecture
+
+- **Function Components**: Write components as plain functions returning JSX
+- **Props Handling**: Avoid destructuring props directly - use `splitProps()` for separation
+- **Props Separation**: Use `splitProps()` to separate component-specific props from HTML attributes
+- **Attribute Forwarding**: Spread remaining props to enable HTML attribute inheritance
+- **Children**: Use `children()` helper for proper children handling
+- **Composition**: Favor composition over complex prop APIs
+- **Single Responsibility**: Keep components focused and composable
+
+```typescript
+// ✅ Component structure with splitProps
+const Button: Component<ButtonProps> = (props) => {
+  const [local, others] = splitProps(props, [
+    'children',
+    'class',
+    'variant',
+    'size'
+  ]);
+
+  return (
+    <button 
+      class={`button ${local.variant} ${local.class || ''}`}
+      {...others}
+    >
+      {local.children}
+    </button>
+  );
+};
+
+// ❌ Avoid direct destructuring
+const Button = ({ children, onClick, ...rest }: ButtonProps) => {
+  // This breaks reactivity
+};
+```
+
+## JSX and Rendering
+
+- **Control Flow**: Use `<Show>`, `<For>`, and `<Switch>` components for conditional rendering
+- **Event Handling**: Use standard event handlers (`onClick`) and `on:` prefix for custom events
+- **Class Management**: Use `classList` for conditional classes
+- **Dynamic Elements**: Use `<Dynamic>` from 'solid-js/web' for polymorphic components
+
+```typescript
+// ✅ JSX patterns
+<Show when={user()} fallback={<Loading />}>
+  <UserProfile user={user()!} />
+</Show>
+
+<For each={items()}>
+  {(item, index) => <Item data={item} />}
+</For>
+```
+
+## Framework Interoperability
+
+- **SSR Compatibility**: Avoid browser-only APIs in component initialization
+- **Island Ready**: Design components to work as Astro islands
+- **Hydration Safe**: Use `onMount()` for client-only code
+- **Framework Agnostic**: Avoid framework-specific imports in reusable components
+
+```typescript
+// ✅ Cross-framework compatibility
+const Component = () => {
+  const [mounted, setMounted] = createSignal(false);
+  
+  onMount(() => {
+    setMounted(true);
+    // Client-only code here
+  });
+  
+  return <div>{/* SSR-safe content */}</div>;
+};
+```
+
+## Performance and Best Practices
+
+- **Fine-grained Updates**: Let Solid's reactivity handle DOM updates automatically
+- **Memory Management**: Use `onCleanup()` for subscriptions and timers
+- **Memoization**: Use `createMemo()` for expensive computations
+- **Code Splitting**: Use `lazy()` for dynamic imports when needed
+
+```typescript
+// ✅ Performance patterns
+const expensiveValue = createMemo(() => heavyComputation(data()));
+
+createEffect(() => {
+  const timer = setInterval(() => {}, 1000);
+  onCleanup(() => clearInterval(timer));
+});
+```
+
+## TypeScript Integration
+
+- **Strict Types**: Enable strict TypeScript configuration
+- **Component Types**: Use `Component<Props>` for component typing
+- **JSX Types**: Import JSX types from 'solid-js'
+- **Props Interfaces**: Define clear prop interfaces extending HTML element types
+- **Polymorphic Components**: Support `asChild` pattern for flexible element rendering
+
+```typescript
+// ✅ TypeScript patterns with HTML inheritance
+import type { Component, JSX } from 'solid-js';
+import { splitProps } from 'solid-js';
+
+type ButtonProps = JSX.ButtonHTMLAttributes<HTMLButtonElement> & {
+  children?: JSX.Element;
+  variant?: 'primary' | 'secondary';
+  asChild?: keyof JSX.IntrinsicElements;
+};
+
+const Button: Component<ButtonProps> = (props) => {
+  const [local, others] = splitProps(props, ['children', 'variant', 'asChild']);
+  
+  return (
+    <Dynamic
+      component={local.asChild || 'button'}
+      class={`button-${local.variant || 'primary'}`}
+      {...others}
+    >
+      {local.children}
+    </Dynamic>
+  );
+};
+```
+
+## Error Handling and Testing
+
+- **Error Boundaries**: Use `<ErrorBoundary>` for graceful error handling
+- **Null Safety**: Handle undefined/null values in reactive computations
+- **Testing**: Structure components for easy testing and mocking
+- **Accessibility**: Include ARIA attributes and keyboard navigation
+
+```typescript
+// ✅ Error handling
+<ErrorBoundary fallback={(err) => <ErrorDisplay error={err} />}>
+  <App />
+</ErrorBoundary>
+```
+
+Following these patterns ensures components leverage SolidJS's fine-grained reactivity while maintaining compatibility across different hosting frameworks.

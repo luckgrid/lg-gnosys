@@ -1,0 +1,139 @@
+:root {
+	/* Layout Colors */
+	@supports (color: light-dark(white, black)) {
+		--cp-layout-neutral: light-dark(
+			var(--cp-dark-gray-5),
+			var(--cp-dark-gray-3)
+		);
+		--cp-layout-neutral-border: light-dark(
+			var(--cp-dark-gray-10),
+			var(--cp-dark-gray-8)
+		);
+		--cp-layout-neutral-ring: light-dark(
+			var(--cp-light-gray-8),
+			var(--cp-light-gray-10)
+		);
+		--cp-layout-neutral-foreground: light-dark(
+			var(--cp-light-gray-3),
+			var(--cp-light-gray-5)
+		);
+
+		--cp-layout-primary: light-dark(
+			var(--cp-dark-green-blue-2),
+			var(--cp-dark-green-yellow-1)
+		);
+		--cp-layout-primary-border: light-dark(
+			var(--cp-dark-green-blue-8),
+			var(--cp-dark-green-yellow-9)
+		);
+		--cp-layout-primary-ring: light-dark(
+			var(--cp-light-green-blue-10),
+			var(--cp-light-green-yellow-10)
+		);
+		--cp-layout-primary-foreground: light-dark(
+			var(--cp-light-green-blue-0),
+			var(--cp-light-green-yellow-0)
+		);
+
+		--cp-layout-secondary: light-dark(
+			var(--cp-dark-indigo-blue-4),
+			var(--cp-dark-indigo-blue-1)
+		);
+		--cp-layout-secondary-border: light-dark(
+			var(--cp-dark-indigo-blue-8),
+			var(--cp-dark-indigo-blue-9)
+		);
+		--cp-layout-secondary-ring: light-dark(
+			var(--cp-light-indigo-blue-9),
+			var(--cp-light-indigo-blue-8)
+		);
+		--cp-layout-secondary-foreground: light-dark(
+			var(--cp-light-indigo-blue-1),
+			var(--cp-light-indigo-blue-4)
+		);
+	}
+
+	/* Layout Colors Fallback */
+	@supports not (color: light-dark(white, black)) {
+		/* Light Colors */
+		@media (prefers-color-scheme: light) {
+			--cp-layout-neutral: var(--cp-foreground-4);
+			--cp-layout-neutral-border: var(--cp-foreground-8);
+			--cp-layout-neutral-ring: var(--cp-background-8);
+			--cp-layout-neutral-foreground: var(--cp-background-4);
+
+			--cp-layout-primary: var(--cp-dark-green-blue-2);
+			--cp-layout-primary-border: var(--cp-dark-green-blue-8);
+			--cp-layout-primary-ring: var(--cp-light-green-blue-10);
+			--cp-layout-primary-foreground: var(--cp-light-green-blue-0);
+
+			--cp-layout-secondary: var(--cp-dark-indigo-blue-4);
+			--cp-layout-secondary-border: var(--cp-dark-indigo-blue-8);
+			--cp-layout-secondary-ring: var(--cp-light-indigo-blue-5);
+			--cp-layout-secondary-foreground: var(--cp-light-indigo-blue-1);
+		}
+
+		/* Dark Colors */
+		@media (prefers-color-scheme: dark) {
+			--cp-layout-neutral: var(--cp-background-4);
+			--cp-layout-neutral-border: var(--cp-background-8);
+			--cp-layout-neutral-ring: var(--cp-foreground-8);
+			--cp-layout-neutral-foreground: var(--cp-foreground-4);
+
+			--cp-layout-primary: var(--cp-dark-green-yellow-1);
+			--cp-layout-primary-border: var(--cp-dark-green-yellow-9);
+			--cp-layout-primary-ring: var(--cp-light-green-yellow-10);
+			--cp-layout-primary-foreground: var(--cp-light-green-yellow-0);
+
+			--cp-layout-secondary: var(--cp-dark-indigo-blue-1);
+			--cp-layout-secondary-border: var(--cp-dark-indigo-blue-5);
+			--cp-layout-secondary-ring: var(--cp-light-indigo-blue-8);
+			--cp-layout-secondary-foreground: var(--cp-light-indigo-blue-4);
+		}
+	}
+
+	/* Fluid Layout Spacing */
+	@supports (padding: clamp(1rem, 1vw, 1rem)) {
+		--fs-layout-1: clamp(1.5rem, 1.1538rem + 1.1538vw, 3rem); /* 24px → 48px */
+		--fs-layout-2: clamp(1.5rem, 0.4615rem + 3.4615vw, 6rem); /* 24px → 96px */
+		--fs-layout-3: clamp(1.5rem, -0.2308rem + 5.7692vw, 9rem); /* 24px → 144px */
+		--fs-layout-4: clamp(3rem, 1.2692rem + 5.7692vw, 10.5rem); /* 48px → 168px */
+		--fs-layout-5: clamp(4.5rem, 2.7692rem + 5.7692vw, 12rem); /* 72px → 192px */
+		--fs-layout-6: clamp(6rem, 4.2692rem + 5.7692vw, 13.5rem); /* 96px → 216px */
+		--fs-layout-7: clamp(7.5rem, 5.7692rem + 5.7692vw, 15rem); /* 120px → 240px */
+	}
+
+	/* Fluid Layout Spacing Fallback */
+	@supports not (padding: clamp(1rem, 1vw, 1rem)) {
+		/* Minimum Layout Scale */
+		--fs-layout-1: 1.5rem; /* 24px */
+		--fs-layout-2: 1.5rem; /* 24px */
+		--fs-layout-3: 1.5rem; /* 24px */
+		--fs-layout-4: 3rem; /* 48px */
+		--fs-layout-5: 4.5rem; /* 72px */
+		--fs-layout-6: 6rem; /* 96px */
+		--fs-layout-7: 7.5rem; /* 120px */
+
+		/* Average Layout Scale */
+		@media screen and (min-width: var(--breakpoint-3xl, 95rem)) {
+			--fs-layout-1: 2.25rem; /* 36px */
+			--fs-layout-2: 3.75rem; /* 60px */
+			--fs-layout-3: 5.25rem; /* 84px */
+			--fs-layout-4: 6.75rem; /* 108px */
+			--fs-layout-5: 8.25rem; /* 132px */
+			--fs-layout-6: 9.75rem; /* 156px */
+			--fs-layout-7: 11.25rem; /* 180px */
+		}
+
+		/* Maximum Layout Scale */
+		@media screen and (min-width: var(--breakpoint-7xl, 160rem)) {
+			--fs-layout-1: 3rem; /* 48px */
+			--fs-layout-2: 6rem; /* 96px */
+			--fs-layout-3: 9rem; /* 144px */
+			--fs-layout-4: 10.5rem; /* 168px */
+			--fs-layout-5: 12rem; /* 192px */
+			--fs-layout-6: 13.5rem; /* 216px */
+			--fs-layout-7: 15rem; /* 240px */
+		}
+	}
+}

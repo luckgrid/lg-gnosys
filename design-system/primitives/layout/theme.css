@@ -1,0 +1,29 @@
+@theme inline {
+  --color-layout: var(--cp-background-0);
+  --color-layout-border: var(--cp-background-11);
+  --color-layout-ring: var(--cp-foreground-11);
+  --color-layout-foreground: var(--cp-foreground-0);
+
+  --color-layout-neutral: var(--cp-layout-neutral);
+  --color-layout-neutral-border: var(--cp-layout-neutral-border);
+  --color-layout-neutral-ring: var(--cp-layout-neutral-ring);
+  --color-layout-neutral-foreground: var(--cp-layout-neutral-foreground);
+
+  --color-layout-primary: var(--cp-layout-primary);
+  --color-layout-primary-border: var(--cp-layout-primary-border);
+  --color-layout-primary-ring: var(--cp-layout-primary-ring);
+  --color-layout-primary-foreground: var(--cp-layout-primary-foreground);
+
+  --color-layout-secondary: var(--cp-layout-secondary);
+  --color-layout-secondary-border: var(--cp-layout-secondary-border);
+  --color-layout-secondary-ring: var(--cp-layout-secondary-ring);
+  --color-layout-secondary-foreground: var(--cp-layout-secondary-foreground);
+
+  --spacing-layout-1: var(--fs-layout-1);
+  --spacing-layout-2: var(--fs-layout-2);
+  --spacing-layout-3: var(--fs-layout-3);
+  --spacing-layout-4: var(--fs-layout-4);
+  --spacing-layout-5: var(--fs-layout-5);
+  --spacing-layout-6: var(--fs-layout-6);
+  --spacing-layout-7: var(--fs-layout-7);
+}

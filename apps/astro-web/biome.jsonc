@@ -1,0 +1,8 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
+	"root": false,
+	"extends": ["@configs/biome/astro"],
+	"files": {
+		"includes": ["**", "!**/ui.css"]
+	}
+}

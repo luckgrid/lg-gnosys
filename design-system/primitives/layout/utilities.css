@@ -1,0 +1,79 @@
+@utility layout-doc {
+  gap: var(--spacing-box-6);
+  max-width: var(--container-6xl);
+
+  & :where(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-box-2);
+    padding-left: var(--spacing-box-6);
+    list-style-type: square;
+  }
+}
+
+/* Flex */
+
+@utility flex-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+@utility flex-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+/* Grid */
+
+@utility auto-fill-* {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(--value([*]), 100%), 1fr)
+  );
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(--value(--spacing-*, --text-*), 100%), 1fr)
+  );
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--spacing) * --value(integer), 100%), 1fr)
+  );
+}
+
+@utility auto-fit-* {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(--value([*]), 100%), 1fr)
+  );
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(--value(--spacing-*, --text-*), 100%), 1fr)
+  );
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--spacing) * --value(integer), 100%), 1fr)
+  );
+}
+
+/* Container */
+
+@utility container {
+  max-width: var(--breakpoint-7xl, --breakpoint-2xl);
+  margin-inline: auto;
+}
+
+@utility layout-container {
+  width: 100%;
+  margin-inline: auto;
+
+  &:not([class*='max-w-']) {
+    max-width: var(--breakpoint-7xl, --breakpoint-2xl);
+  }
+
+  &:not([class*='px-']) {
+    padding-inline: var(--spacing-layout-3);
+  }
+}

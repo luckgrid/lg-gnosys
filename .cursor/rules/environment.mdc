@@ -1,0 +1,147 @@
+---
+description: This rule provides detailed guidelines about how to use env files with turborepo apps and how dotenvx handles encryption and decryption of secret keys and private variables.
+alwaysApply: false
+---
+
+# Environment Management Guidelines
+
+This document outlines best practices for handling environment variables in this monorepo, leveraging [dotenvx](https://dotenvx.com/) for encryption, decryption, and secure sharing of secrets across apps and packages. It is designed to ensure security, maintainability, and scalability as your monorepo grows.
+
+Use the following references to get useful and/or missing context neccessary for following this rule:
+
+- [Dotenvx LLMs Context Overview](https://dotenvx.com/llms.txt)
+- [Dotenvx Full LLMs Context Docs](https://dotenvx.com/llms-full.txt)
+
+## Core Principles
+
+- **App autonomy:** Each app manages its own `.env` files and secrets.
+- **Encryption by default:** All sensitive values are encrypted using dotenvx before being committed.
+- **Key separation:** Never commit `.env.keys` (private keys) to source control; use GitHub Secrets for CI/CD.
+- **Shared variables:** Apps can share public/private keys and environment variables for rapid prototyping or shared services.
+- **CI/CD integration:** Use dotenvx in GitHub Actions to inject secrets at build time. Create a separate `DOTENV_PRIVATE_KEY_CI` to keep production keys secure.
+
+## Recommended Workflow
+
+### 1. App-Specific Environment Files
+
+Each app (e.g., `apps/web`, `apps/api`) should have its own `.env` file. Store all environment variables needed for that app in its own `.env` file.
+
+Example:
+
+```text
+apps/web/.env
+apps/api/.env
+```
+
+### 2. Encrypting Secrets
+
+Use dotenvx to encrypt secrets in each app's `.env`:
+
+```bash
+cd apps/web
+pnpm env:encrypt  # or npx dotenvx encrypt -f .env
+```
+
+This will update `.env` with encrypted values and generate a `.env.keys` file (private key). **Never commit `.env.keys` to source control.**
+
+### 3. Sharing Keys Between Apps
+
+To share secrets between apps (e.g., for shared services like Airtable):
+
+```bash
+# Copy the .env.keys file from one app (e.g., web) to another (e.g., docs)
+cp apps/web/.env.keys apps/docs/.env.keys
+# Copy DOTENV_PUBLIC_KEY from the source app's .env to the target app's .env
+# (manually or with a script)
+```
+
+Encrypt the target app's `.env` using the shared key:
+
+```bash
+cd apps/docs
+pnpm env:encrypt
+```
+
+This allows both apps to decrypt shared secrets with the same private key.
+
+### 4. Shared Environment Variables for Prototyping
+
+For rapid prototyping, use the same environment variable names and keys across apps. Example: Both `web` and `docs` use `AIRTABLE_API_KEY` and share the same encrypted value and key. This reduces config overhead and simplifies shared service integration.
+
+### 5. CI/CD Integration with GitHub Actions
+
+Store the private key (from `.env.keys`) as a GitHub Secret (e.g., `DOTENV_PRIVATE_KEY`). In your workflow, use the [andreijiroh-dev/dotenvx-action](https://github.com/marketplace/actions/load-dotenvx-secrets) or run dotenvx directly:
+
+```yaml
+- name: Load dotenvx secrets
+  uses: andreijiroh-dev/dotenvx-action@v0.4.0
+  with:
+    path: apps/web/.env
+    key: ${{ secrets.DOTENV_PRIVATE_KEY }}
+    inject-env-vars: "true"
+```
+
+This will inject decrypted secrets as environment variables for subsequent steps. Only run this step for apps that have a `DOTENV_PUBLIC_KEY` in their `.env`.
+
+### 6. Security Best Practices
+
+- Never commit `.env.keys` to source control.
+- Use GitHub Secrets for all private keys in CI/CD.
+- Regularly rotate keys and audit environment variable usage.
+- Use wildcard patterns (e.g., `APP_*`, `NEXT_PUBLIC_*`) in `turbo.json` for app-specific envs.
+
+### 7. turbo.json Configuration
+
+In each app's `turbo.json`, specify which environment variables are required for each task:
+
+```json
+{
+  "tasks": {
+    "build": {
+      "env": ["NODE_ENV", "CI", "DOTENV_PRIVATE_KEY", "APP_*", "NEXT_PUBLIC_*", "SERVICE_*"]
+    }
+  }
+}
+```
+
+This ensures Turborepo passes the correct envs to each build.
+
+## Example: Sharing Environment Variables Between Apps
+
+### 1. Encrypt secrets in the source app:
+
+```bash
+cd apps/web
+pnpm env:encrypt
+# .env.keys is generated
+```
+
+### 2. Copy `.env.keys` and `DOTENV_PUBLIC_KEY` to the target app:
+
+```bash
+cp apps/web/.env.keys apps/docs/.env.keys
+# Copy DOTENV_PUBLIC_KEY from apps/web/.env to apps/docs/.env
+```
+
+### 3. Encrypt the target app's `.env` with the shared key:
+
+```bash
+cd apps/docs
+pnpm env:encrypt
+```
+
+## References & Further Reading
+
+- [Dotenvx GitHub Actions Guide](https://dotenvx.com/docs/cis/github-actions)
+- [Dotenvx Turborepo Monorepo Guide](https://dotenvx.com/docs/monorepos/turborepo)
+- [Turborepo Environment Variables Best Practices](https://turbo.build/docs/crafting-your-repository/using-environment-variables#best-practices)
+
+## Rule Summary
+
+- You must ensure each app manages its own `.env` and encryption using dotenvx.
+- You must never commit `.env.keys` to source control and must use GitHub Secrets for private keys in CI/CD.
+- When generating workflows, you must inject secrets using dotenvx only for apps that require it (i.e., those with a `DOTENV_PUBLIC_KEY` in their `.env`).
+- You must support sharing keys and variables between apps for shared services, following the secure copying and encryption workflow.
+- You must configure `turbo.json` to pass the correct environment variables for each app and task, using wildcards for app-specific variables.
+- You must document all environment variable requirements in each app and ensure all generated code and workflows follow these environment management rules.
+- You must always encrypt API keys and IDs before committing them to git.

@@ -1,0 +1,16 @@
+@theme inline {
+  --color-display: var(--cp-background-3);
+  --color-display-border: var(--cp-background-7);
+  --color-display-ring: var(--cp-foreground-7);
+  --color-display-foreground: var(--cp-foreground-3);
+
+  --spacing-display-1: var(--fs-display-1);
+  --spacing-display-2: var(--fs-display-2);
+  --spacing-display-3: var(--fs-display-3);
+  --spacing-display-4: var(--fs-display-4);
+  --spacing-display-5: var(--fs-display-5);
+  --spacing-display-6: var(--fs-display-6);
+  --spacing-display-7: var(--fs-display-7);
+  --spacing-display-8: var(--fs-display-8);
+  --spacing-display-9: var(--fs-display-9);
+}

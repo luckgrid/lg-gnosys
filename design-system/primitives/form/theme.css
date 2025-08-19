@@ -1,0 +1,11 @@
+@theme inline {
+  --color-form: var(--cp-light-gray-2);
+  --color-form-border: var(--cp-light-gray-8);
+  --color-form-ring: var(--cp-dark-gray-8);
+  --color-form-foreground: var(--cp-dark-gray-2);
+
+  --color-input: var(--cp-white);
+  --color-input-border: var(--cp-background-11);
+  --color-input-ring: var(--cp-foreground-11);
+  --color-input-foreground: var(--cp-black);
+}

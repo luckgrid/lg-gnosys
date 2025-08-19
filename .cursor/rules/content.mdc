@@ -1,0 +1,386 @@
+---
+description: This rule provides comprehensive guidelines for generating web app content and assets, including metadata, marketing copy, legal documents, and asset specifications. It outlines required and optional app information, integration with environment variables, and best practices for producing professional, user-friendly, and standards-aligned content for modern web applications.
+alwaysApply: false
+---
+
+# Content & Asset Generation Guidelines
+
+Follow these guidelines when asked to generate comprehensive content and assets for web applications including metadata, marketing copy, legal documents, and asset specifications. All content should be professional, user-friendly, and aligned with modern web standards.
+
+## Core Input Requirements
+
+### Required Inputs
+
+- **App Name**: Primary brand/product name
+- **App Type**: product, service, business-site, saas, e-commerce
+- **Target Audience**: brief description of primary users
+- **Value Proposition**: 1-2 sentence description of core benefit
+- **Industry**: general category (tech, healthcare, finance, etc.)
+
+### Optional Inputs
+
+- **Brand Personality**: professional, friendly, innovative, trustworthy, etc.
+- **Geographic Focus**: local, national, international
+- **Contact Information**: email, phone, address
+- **Special Requirements**: accessibility, compliance, languages
+
+## Environment Variable Integration
+
+Reference the existing app config structure from `configs/env/app.ts`:
+
+```typescript
+// App Metadata
+APP_NAME, APP_SHORTNAME, APP_TITLE, APP_DESCRIPTION, APP_LOCALE
+
+// App Colors  
+APP_COLOR_BACKGROUND, APP_COLOR_THEME, APP_COLOR_DARK, APP_COLOR_LIGHT
+
+// App Author & Organization
+APP_AUTHOR_NAME, APP_AUTHOR_EMAIL, APP_ORG_NAME, APP_ORG_EMAIL
+
+// App DNS
+APP_HOSTNAME, APP_DOMAIN, APP_PRODUCTION_HOSTNAME, APP_PRODUCTION_DOMAIN
+```
+
+## Content Generation Guidelines
+
+### 1. Metadata Generation
+
+#### SEO Metadata Standards
+
+- **Title**: `{APP_NAME} | {APP_TITLE}` (50-60 characters)
+- **Description**: Clear value proposition with keywords (150-160 characters)
+- **Keywords**: 5-10 relevant terms, naturally integrated
+- **Open Graph**: Generate title, description, and image references
+- **Twitter Cards**: Summary large image format
+- **Structured Data**: Basic organization/website schema
+
+#### Environment Configuration
+
+Reference environment variables categorized by requirement level:
+
+**Required Variables (must be provided):**
+
+```typescript
+PORT                 // Calculate based on existing apps (e.g., 4 apps = port 3004)
+APP_NAME             // Primary brand/product name
+APP_TITLE            // Value proposition headline
+APP_DESCRIPTION      // SEO description
+APP_HOSTNAME         // Generated from app name (e.g., namespace-web: lg-web, cpc-web)
+```
+
+**Nice to Have (optional, but recommended):**
+
+```typescript
+APP_SHORTNAME        // Abbreviated name for limited space
+```
+
+**Optional with Defaults (from configs/env/app.ts):**
+
+```typescript
+APP_LOCALE="en-US"
+APP_COLOR_BACKGROUND="#ffffff"
+APP_COLOR_THEME="#ffffff"
+APP_COLOR_DARK="#000000"
+APP_COLOR_LIGHT="#ffffff"
+APP_COLOR_SCHEME="dark light"
+APP_AUTHOR_NAME="Luckgrid Inc"
+APP_AUTHOR_HOSTNAME="www"
+APP_AUTHOR_DOMAIN="luckgrid.net"
+APP_AUTHOR_GITHUB="https://github.com/luckgrid"
+APP_AUTHOR_KOFI="https://ko-fi.com/dvz_0"
+APP_ORG_HOSTNAME="www"
+APP_DOMAIN="luckgrid.app"
+APP_PRODUCTION_HOSTNAME="www"
+```
+
+**Optional without Defaults:**
+
+```typescript
+// Author & Organization
+APP_AUTHOR_EMAIL, APP_AUTHOR_INSTAGRAM, APP_AUTHOR_LINKTREE, APP_AUTHOR_TWITTER
+APP_ORG_NAME, APP_ORG_EMAIL, APP_ORG_DOMAIN
+APP_ORG_GITHUB, APP_ORG_INSTAGRAM, APP_ORG_LINKTREE, APP_ORG_TWITTER
+
+// App Configuration
+APP_MODE              // "countdown" | "maintenance" 
+APP_PRODUCTION_DOMAIN // Production domain if different from defaults
+```
+
+### 2. Marketing Copy Generation
+
+#### Hero Section Copy
+
+- **Headline**: Clear value proposition (6-12 words)
+- **Subheadline**: Supporting benefit statement (15-25 words)
+- **CTA**: Action-oriented, specific (2-4 words)
+- **Supporting Text**: Brief explanation of how it works
+
+#### Newsletter CTAs
+
+- **Benefit-focused**: "Get [specific benefit] delivered to your inbox"
+- **Frequency**: Weekly, monthly, or "when we have something valuable"
+- **Privacy**: "We respect your privacy. No spam, unsubscribe anytime."
+
+#### Page-Specific Copy
+
+**Maintenance Page (`APP_MODE=maintenance`)**
+
+```text
+We're making improvements to serve you better.
+
+[APP_NAME] is temporarily unavailable while we perform scheduled maintenance. 
+We expect to be back online within [timeframe].
+
+Thank you for your patience.
+
+- The [APP_ORG_NAME] Team
+```
+
+**Coming Soon Page (`APP_MODE=countdown`)**
+
+```text
+Something great is coming.
+
+[APP_NAME] is launching soon. Be the first to know when we're ready.
+
+[Newsletter signup form]
+
+Expected launch: [date/timeframe]
+```
+
+### 3. Legal Document Generation
+
+#### Privacy Policy Template
+
+Generate clear, readable privacy policies covering:
+
+##### Data Collection
+
+- What information we collect (personal info, usage data, cookies)
+- How we collect it (forms, analytics, third-party services)
+- Why we collect it (service functionality, improvements, communication)
+
+##### Data Usage
+
+- How we use your information
+- Who we share it with (required third-party services only)
+- Your rights and choices (opt-out, deletion, access)
+
+##### Third-Party Services
+
+- List of services required for core functionality
+- Links to their privacy policies
+- User control over optional services
+
+##### Contact Information
+
+- How to reach us about privacy concerns
+- Data protection officer (if applicable)
+
+#### Terms of Service Template
+
+Cover basic terms:
+
+##### Service Description
+
+- What we provide
+- What users can expect
+- Service availability and changes
+
+##### User Responsibilities
+
+- Acceptable use
+- Account security
+- Prohibited activities
+
+##### Limitation of Liability
+
+- Service provided "as is"
+- Reasonable limitations
+- Dispute resolution
+
+##### Fair Use Principles
+
+- No hidden fees or gotchas
+- Clear cancellation/refund policies
+- Transparent service changes
+
+### 4. Asset Specifications
+
+#### Required Images
+
+- **Banner**: `width: 1200px` `height: 675px` PNG (Open Graph/Twitter)
+- **Logo**: SVG preferred, PNG fallback (multiple sizes)
+- **Favicon**: SVG + PNG 96x96, Apple Touch 180x180
+- **PWA Icons**: 192x192, 512x512 PNG (maskable)
+
+#### Asset Naming Convention
+
+```text
+/public/
+  assets/
+    icons/
+      favicon.svg
+      favicon-96x96.png
+      apple-touch-icon.png
+      web-app-manifest-192x192.png
+      web-app-manifest-512x512.png
+    images/
+      banner.png
+    logos/
+      logo.png
+      logo.svg
+```
+
+#### Color Palette Generation
+
+- **Primary**: Brand identity color
+- **Background**: Light/dark theme support
+- **Theme**: Browser chrome color
+- **Accent**: CTA and interactive elements
+
+## Brand Voice Guidelines
+
+### Tone Principles
+
+- **Clear over clever**: Prioritize understanding
+- **Helpful over salesy**: Focus on user benefit
+- **Human over corporate**: Conversational but professional
+- **Honest over optimistic**: Set realistic expectations
+
+### Industry-Specific Adjustments
+
+#### Technology/SaaS
+
+- Emphasize innovation and efficiency
+- Use technical terms appropriately
+- Focus on problem-solving
+
+#### Healthcare/Wellness
+
+- Prioritize trust and credibility
+- Use caring, supportive language
+- Emphasize safety and reliability
+
+#### Finance/Business
+
+- Professional and trustworthy tone
+- Clear, straightforward language
+- Emphasize security and expertise
+
+#### Creative/Design
+
+- Allow for more personality
+- Visual and experiential language
+- Emphasize uniqueness and quality
+
+## Content Quality Standards
+
+### Readability
+
+- Use 8th-grade reading level
+- Short paragraphs (2-3 sentences)
+- Active voice preferred
+- Clear headings and structure
+
+### Accessibility
+
+- Descriptive alt text for images
+- Clear link text (avoid "click here")
+- Proper heading hierarchy
+- Color-blind friendly descriptions
+
+### SEO Best Practices
+
+- Natural keyword integration
+- Descriptive URLs and headings
+- Internal linking opportunities
+- Local SEO for business sites
+
+## Implementation Notes
+
+### App Environment
+
+All generated content should reference app config variables where possible:
+
+- Use `${APP_NAME}` instead of hardcoded names
+- Reference `${APP_ORG_EMAIL}` for contact info
+- Adapt to `${APP_LOCALE}` for language/region
+
+### Legal Compliance
+
+- Include effective date for policies
+- Version control for policy changes
+- Clear contact method for legal questions
+- GDPR/CCPA considerations for data handling
+
+### Asset Integration
+
+- Reference web app metadata and manifest patterns
+- Follow existing file structure conventions
+- Ensure PWA compliance for manifest icons
+- Optimize images for web performance
+
+## Output Format
+
+### Environment Variables
+
+The final output should focus on **required variables** only. Optional variables with defaults will be handled by the app config automatically or later through user input.
+
+**Minimal Output Template:**
+
+```.env
+PORT=[calculated-port]
+APP_NAME="[Generated App Name]"
+APP_SHORTNAME="[Generated Short Name]"
+APP_TITLE="[Generated Value Proposition Title]"
+APP_DESCRIPTION="[Generated SEO Description]"
+APP_HOSTNAME="[generated-hostname]"
+```
+
+**Extended Output (when additional inputs provided):**
+
+```.env
+# Required
+PORT=[calculated-port]
+APP_NAME="[Generated App Name]"
+APP_SHORTNAME="[Generated Short Name]"
+APP_TITLE="[Generated Value Proposition Title]"
+APP_DESCRIPTION="[Generated SEO Description]"
+APP_HOSTNAME="[generated-hostname]"
+# Optional (only include if customizing defaults)
+APP_ORG_NAME="[Business Name]"
+APP_ORG_EMAIL="[Business Email]"
+APP_PRODUCTION_DOMAIN="[custom-domain.com]"
+APP_MODE="[countdown|maintenance]"
+```
+
+### Example Output
+
+```.env
+# Core variables for a basic web app
+PORT=3000
+APP_ID="lg-web"
+APP_NAME="LG Web App"
+APP_SHORTNAME="LG App"
+APP_TITLE="A fully accessible, responsive, scalable, framework agnostic web app"
+APP_DESCRIPTION="This app is part of the Luckgrid Network, developed and deployed with Luckgrid's powerful web and native app production platform for handling all [product, business, client] needs. Joining the Luckgrid Network lets you launch your ideas faster with Luckgrid's fully [scalable, accesible, responsive], framework agnostic, digital product development platform."
+# Optional customizations
+APP_ORG_NAME="Luckgrid Inc"
+APP_ORG_EMAIL="contact@luckgrid.net"
+APP_PRODUCTION_DOMAIN="luckgrid.net"
+```
+
+## Future Expansion Areas
+
+1. **Turbo Gen Integration**: Automatically generate complete apps using generated content
+   - Integrate with existing plop/handlebars templates
+   - Auto-populate .env files during app scaffolding
+   - Generate app structure with pre-filled content and metadata
+   - Streamline entire app creation workflow from content to deployment
+2. **Internationalization**: Multi-language content generation
+3. **Industry Templates**: Specialized content for specific sectors
+4. **Brand Voice Learning**: AI training on existing brand examples
+5. **Asset Generation**: Automated logo and banner creation
+6. **A/B Testing**: Multiple copy variations for optimization

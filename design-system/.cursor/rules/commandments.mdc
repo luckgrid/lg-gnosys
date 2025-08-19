@@ -1,0 +1,12 @@
+---
+description: This rule establishes essential commandments that must always be followed when working on the Design System workspace.
+alwaysApply: false
+---
+
+# Design System Development Commandments
+
+You must never break these commandments and make sure to always follow them when working in the Design System workspace.
+
+## 1. Always add fallbacks using the `@supports` at-rule
+
+For color property values using `OKLCH`, setup `hex` fallback values using `@supports`. Must also add fallbacks when using `light-dark` function using media queries and other class variants. Refer to [core color properties stylesheet](../../core/colors/properties.css) for details.

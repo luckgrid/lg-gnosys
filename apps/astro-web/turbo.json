@@ -1,0 +1,21 @@
+{
+	"$schema": "https://turborepo.org/schema.json",
+	"extends": ["//"],
+	"tasks": {
+		"build": {
+			"env": ["APP_*", "DOTENV_*", "SERVICE_*"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"]
+		},
+		"dev": {
+			"env": ["APP_*", "DOTENV_*", "SERVICE_*"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": [".astro/**"],
+			"persistent": true
+		},
+		"start": {
+			"env": ["APP_*", "DOTENV_*", "SERVICE_*"],
+			"outputs": [".astro/**"],
+			"persistent": true
+		}
+	}
+}

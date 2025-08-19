@@ -1,0 +1,2 @@
+@variant dark (&:is(.dark, [data-theme="dark"] *));
+@variant light (&:is(.light, [data-theme="light"] *));

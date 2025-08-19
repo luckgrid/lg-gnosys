@@ -1,0 +1,23 @@
+@theme inline {
+  --color-action: var(--cp-foreground-2);
+  --color-action-border: var(--cp-foreground-9);
+  --color-action-ring: var(--cp-background-9);
+  --color-action-foreground: var(--cp-background-2);
+
+  --spacing-action-1: var(--fs-action-1);
+  --spacing-action-2: var(--fs-action-2);
+  --spacing-action-3: var(--fs-action-3);
+  --spacing-action-4: var(--fs-action-4);
+  --spacing-action-5: var(--fs-action-5);
+  --spacing-action-6: var(--fs-action-6);
+  --spacing-action-7: var(--fs-action-7);
+  --spacing-action-8: var(--fs-action-8);
+  --spacing-action-9: var(--fs-action-9);
+  --spacing-action-10: var(--fs-action-10);
+  --spacing-action-11: var(--fs-action-11);
+  --spacing-action-12: var(--fs-action-12);
+  --spacing-action-13: var(--fs-action-13);
+  --spacing-action-14: var(--fs-action-14);
+  --spacing-action-15: var(--fs-action-15);
+  --spacing-action-16: var(--fs-action-16);
+}

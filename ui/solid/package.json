@@ -1,0 +1,55 @@
+{
+  "name": "@ui/solid",
+  "version": "0.0.0",
+  "description": "A SolidJS UI library used by SolidJS and Astro/SolidJS web apps",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "clean": "git clean -xdf .turbo node_modules"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@utils/ui": "workspace:*",
+    "path": "^0.12.7",
+    "solid-js": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite-tsconfig-paths": "catalog:"
+  },
+  "devDependencies": {
+    "@configs/typescript": "workspace:*",
+    "@utils/app": "workspace:*",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plugin-solid": "catalog:"
+  },
+  "peerDependencies": {
+    "@ds/ui": "workspace:*",
+    "@solidjs/meta": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "solid-js": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite": "catalog:"
+  },
+  "peerDependenciesMeta": {
+    "@ds/ui": {
+      "optional": true
+    },
+    "@solidjs/meta": {
+      "optional": true
+    },
+    "@tailwindcss/vite": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "exports": {
+    "./*": "./src/components/*.tsx"
+  }
+}

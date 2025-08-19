@@ -1,0 +1,23 @@
+---
+import Counter from "~/components/counter";
+import Layout from "~/layouts/app.astro";
+---
+
+<Layout seo={{ title: 'Astro Solid Web App' }}>
+  <main class="flex-box layout-container py-layout-2 text-center">
+    <header class="flex-box gap-display-2 py-layout-2">
+      <h1 class="uppercase">Astro Home Page</h1>
+      <p>With a scoped Solid Counter Component using a Solid UI button</p>
+    </header>
+    <section class="flex-box gap-display-2 py-layout-2">
+      <Counter client:visible />
+      <p>
+        Visit{' '}
+        <a href="https://astro.build" rel="noopener" target="_blank">
+          astro.build
+        </a>{' '}
+        to learn how to build Astro apps.
+      </p>
+    </section>
+  </main>
+</Layout>

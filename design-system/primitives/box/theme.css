@@ -1,0 +1,25 @@
+@theme inline {
+  --spacing-box-1: var(--fs-box-1);
+  --spacing-box-2: var(--fs-box-2);
+  --spacing-box-3: var(--fs-box-3);
+  --spacing-box-4: var(--fs-box-4);
+  --spacing-box-5: var(--fs-box-5);
+  --spacing-box-6: var(--fs-box-6);
+  --spacing-box-7: var(--fs-box-7);
+  --spacing-box-8: var(--fs-box-8);
+  --spacing-box-9: var(--fs-box-9);
+  --spacing-box-10: var(--fs-box-10);
+  --spacing-box-11: var(--fs-box-11);
+  --spacing-box-12: var(--fs-box-12);
+  --spacing-box-13: var(--fs-box-13);
+  --spacing-box-14: var(--fs-box-14);
+  --spacing-box-15: var(--fs-box-15);
+  --spacing-box-16: var(--fs-box-16);
+  --spacing-box-17: var(--fs-box-17);
+  --spacing-box-18: var(--fs-box-18);
+  --spacing-box-19: var(--fs-box-19);
+  --spacing-box-20: var(--fs-box-20);
+  --spacing-box-21: var(--fs-box-21);
+  --spacing-box-22: var(--fs-box-22);
+  --spacing-box-23: var(--fs-box-23);
+}

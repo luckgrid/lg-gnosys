@@ -1,0 +1,32 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "clean": {
+      "cache": false
+    },
+    "//#clean": {
+      "cache": false
+    }
+  },
+  "globalDependencies": ["**/.env.*local"],
+  "globalPassThroughEnv": [
+    "ANALYZE",
+    "CI",
+    "COOLIFY_*",
+    "HOST",
+    "PORT",
+    "SOURCE_COMMIT",
+    "NODE_ENV",
+    "npm_lifecycle_event"
+  ]
+}

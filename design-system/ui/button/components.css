@@ -1,0 +1,178 @@
+.button {
+	--button-multiplier: var(--action-multiplier, 1.5);
+	--button-size: var(--spacing-media-3, 1.5rem);
+	--button-gap: var(--spacing-action-3, 0.375rem);
+	--button-py: var(--spacing-action-5, 0.75rem);
+	--button-px: var(--spacing-action-7, 1.1875rem);
+	--button-outline-offset: var(--outline-offset-3, 0.125rem);
+	--button-outline-width: var(--outline-width-1, 0.0625rem);
+	--button-shadow: var(
+		--shadow,
+		0 2px 3px 0 rgb(0 0 0 / 0.1),
+		0 1px 2px -1px rgb(0 0 0 / 0.1)
+	);
+	--button-border-width: var(--border-width-1, 0.0625rem);
+	--button-radius: var(--radius-2, --radius-md, 0.25rem);
+	--button-border: var(--color-action-border, --cp-foreground-9, oklch(44% 0 0));
+	--button-outline: var(--color-action-ring, --cp-background-9, oklch(77% 0 0));
+	--button-background: var(--color-action, --cp-foreground-2, oklch(18% 0 0));
+	--button-foreground: var(
+		--color-action-foreground,
+		--cp-background-2,
+		oklch(96% 0 0)
+	);
+	--button-font-size: var(--text-label, 0.9rem);
+
+	cursor: pointer;
+	touch-action: manipulation;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--button-gap);
+	padding-block: var(--button-py);
+	padding-inline: var(--button-px);
+	outline-offset: var(--button-outline-offset);
+	border: var(--button-border-width) solid;
+	border-radius: var(--button-radius);
+	border-color: var(--button-border);
+	outline-color: var(--button-outline);
+	background-color: var(--button-background);
+	color: var(--button-foreground);
+	font-size: var(--button-font-size);
+	font-weight: var(--font-weight-medium);
+	line-height: 1;
+	white-space: nowrap;
+
+	&:hover {
+		border-color: --alpha(var(--button-border) / 90%);
+		background-color: --alpha(var(--button-background) / 90%);
+		color: var(--button-foreground);
+	}
+
+	&:focus-visible {
+		isolation: isolate;
+		outline-width: var(--button-outline-width);
+		outline-color: var(--button-outline);
+		border-color: var(--button-border);
+		background-color: inherit;
+		color: var(--button-foreground);
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+
+	/* Button variant style resets */
+
+	&:is(.button-ghost, .button-outline, .button-text) {
+		box-shadow: none;
+		background-color: transparent;
+	}
+
+	&:is(.button-icon, .button-text) {
+		padding: 0;
+	}
+
+	&:is(.button-ghost, .button-text) {
+		gap: calc(var(--button-gap) * var(--button-multiplier) / 2);
+		color: currentColor;
+	}
+
+	/* Button children style resets */
+
+	& > :is(img, svg) {
+		flex-shrink: 0;
+		pointer-events: none;
+
+		&:not([class*="icon-"], [class*="size-"]) {
+			width: 1em;
+			height: 1em;
+		}
+	}
+
+	/* Button Patterns */
+
+	&:is(.button-icon) {
+		width: var(--button-size);
+		height: var(--button-size);
+
+		& > :is(img, svg):not([class*="icon-"], [class*="size-"]) {
+			width: 1.25em;
+			height: 1.25em;
+		}
+	}
+
+	/* Button Shapes */
+
+	&:is(.button-fluid) {
+		flex: 1;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Button Variants */
+
+	&:is(.button-outline, .button-solid) {
+		outline-color: var(--button-background);
+		border-color: var(--button-background);
+
+		&:hover {
+			border-color: transparent;
+			background-color: --alpha(var(--button-background) / 90%);
+			color: var(--button-foreground);
+		}
+
+		&:focus-visible {
+			outline-color: var(--button-background);
+			border-color: var(--button-background);
+			background-color: var(--button-background);
+			color: var(--button-foreground);
+		}
+	}
+
+	&:is(.button-outline, .button-text) {
+		outline-color: --alpha(var(--button-background) / 50%);
+		background-color: transparent;
+		color: var(--button-background);
+	}
+
+	&:is(.button-solid) {
+		box-shadow: var(--button-shadow);
+		background-color: var(--button-background);
+	}
+
+	&:is(.button-text) {
+		box-sizing: content-box;
+		width: fit-content;
+		height: fit-content;
+		border: none;
+		text-decoration: underline;
+		text-decoration-thickness: from-font;
+		text-underline-offset: calc(
+			var(--button-border-width) *
+			var(--button-multiplier)
+		);
+
+		&:hover,
+		&:focus-visible {
+			background-color: transparent;
+		}
+
+		&:hover {
+			color: --alpha(var(--button-background) / 90%);
+		}
+
+		&:focus-visible {
+			color: var(--button-background);
+		}
+	}
+
+	/* Button Modifiers */
+
+	&:is(.button-ghost) {
+		padding-block: calc(var(--button-py) * var(--button-multiplier) / 2);
+		padding-inline: calc(var(--button-px) * var(--button-multiplier) / 2);
+	}
+}

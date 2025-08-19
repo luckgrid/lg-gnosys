@@ -1,0 +1,22 @@
+{
+  "name": "@utils/app",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "clean": "git clean -xdf .turbo node_modules"
+  },
+  "devDependencies": {
+    "@configs/env": "workspace:*",
+    "@configs/typescript": "workspace:*",
+    "typescript": "catalog:",
+    "zod": "catalog:"
+  },
+  "exports": {
+    ".": "./utils.ts",
+    "./*": [
+      "./*.ts",
+      "./**/*.ts"
+    ]
+  }
+}

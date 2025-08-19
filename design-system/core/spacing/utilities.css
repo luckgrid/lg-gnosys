@@ -1,0 +1,202 @@
+/* TODO: calculate widths and offsets for cases where variables don't exist, using --spacing variable */
+@utility lines-* {
+  border-width: var(--border-width-1, --spacing-line-1, 2px);
+  border-width: --value(--border-width-*, --spacing-line-*, [*]);
+  border-style: var(--border-style, solid);
+  border-style: --value("solid", "dashed", "dotted", "double", "hidden", "none");
+  border-color: var(--color-border, inherit);
+  border-color: --value(--color-*-border, --color-*, [*]);
+  outline-style: var(--outline-style, solid);
+  outline-style: --value("solid", "dashed", "dotted", "double", "none");
+  outline-style: --modifier("solid", "dashed", "dotted", "double", "none");
+  outline-color: var(--color-ring, inherit);
+  outline-color: --value(--color-*-ring, --color-*, [*]);
+  outline-color: --modifier(--color-*-ring, --color-*, [*]);
+  outline-offset: var(--outline-offset-1, --spacing-line-1, 2px);
+  outline-offset: --value(--outline-offset-*, --spacing-line-*, [*]);
+  outline-offset: --modifier(--outline-offset-*, --spacing-line-*, [*]);
+
+  &:focus-visible {
+    outline-width: var(--outline-width-1, --spacing-line-1, 2px);
+    outline-width: --value(--outline-width-*, --spacing-line-*, [*]);
+    outline-width: --modifier(--outline-width-*, --spacing-line-*, [*]);
+  }
+}
+
+/* NOTE: Experimental work in progress - DO NOT USE IN PRODUCTION */
+/* - The functional fluid spacing utilities below are not in use yet */
+/* -- some variables used for the calculations in these functions can be found in properties.css */
+
+@utility fp-* {
+  --min-padding: --value(integer, number);
+  --max-padding: --modifier(integer, number);
+  --min-padding-ts: 1.2;
+  --max-padding-ts: 1.25;
+  --min-padding-vp: 480; /* 30rem */
+  --max-padding-vp: 2560; /* 160rem */
+
+  /* Calculate the fluid typescale */
+  --padding-scale-diff: calc(var(--max-padding-ts) - var(--min-padding-ts));
+  --padding-vp-diff: calc(var(--max-padding-vp) - var(--min-padding-vp));
+
+  /* Calculate the viewport unit multiplier */
+  --fp-vw-multiplier: calc(
+    (var(--max-padding) - var(--min-padding)) /
+    var(--padding-vp-diff)
+  );
+
+  /* Calculate the base offset */
+  --fp-base-offset: calc(
+    var(--min-padding) -
+    (var(--fp-vw-multiplier) * var(--min-padding-vp))
+  );
+
+  /* Calculate spacing in rem */
+  --fp-min-spacing: calc(var(--min-padding) / 16 * 1rem);
+  --fp-max-spacing: calc(var(--max-padding) / 16 * 1rem);
+
+  @supports (padding: clamp(1rem, 1vw, 1rem)) {
+    padding: clamp(
+      var(--fp-min-spacing),
+      calc(
+        (var(--fp-vw-multiplier) * 100vw) +
+        (var(--fp-base-offset) / 16 * 1rem)
+      ),
+      var(--fp-max-spacing)
+    );
+  }
+
+  @supports not (padding: clamp(1rem, 1vw, 1rem)) {
+    padding: var(--fp-min-spacing);
+
+    @media screen and (min-width: var(--breakpoint-sm)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 640 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-md)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 768 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-lg)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 1024 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-xl)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 1280 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-2xl)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 1440 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-3xl)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 1520 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-4xl)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 1680 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-5xl)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 1920 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-6xl)) {
+      padding: calc(
+        (var(--fp-vw-multiplier) * 2240 + var(--fp-base-offset)) /
+        16 *
+        1rem
+      );
+    }
+
+    @media screen and (min-width: var(--breakpoint-7xl)) {
+      padding: var(--fp-max-spacing);
+    }
+  }
+}
+
+@utility fluid-p-* {
+  /* Get the fluid scale padding steps */
+  --fp-step: --value(integer, number);
+  --fp-step-max: --modifier(integer, number, var(--fp-step));
+
+  /* Get min and max spacing rem values */
+  --fp-spacing-min: calc(var(--fs-spacing-min) * 1rem);
+  --fp-spacing-max: calc(var(--fs-spacing-max) * 1rem);
+
+  /* Calculate the fluid scale padding values */
+  --fp-value-min: calc(
+    var(--fp-spacing-min) *
+    pow(var(--fs-scale-min), var(--fp-step))
+  );
+  --fp-value-max: calc(
+    var(--fp-spacing-max) *
+    pow(var(--fs-scale-max), var(--fp-step-max, var(--fp-step)))
+  );
+  --fp-value-diff: calc(var(--fp-value-max) - var(--fp-value-min));
+
+  /* Calculate the viewport unit multiplier */
+  --fp-vw-multi: calc(var(--fp-value-diff) / var(--fs-viewport-diff));
+
+  /* Calculate the base offset */
+  --fp-base-offset: calc(
+    var(--fp-value-min) -
+    (var(--fp-vw-multi) * var(--fs-viewport-min))
+  );
+
+  /* Convert to rem for final values */
+  --fp-min: calc(var(--fp-value-min) * 1rem);
+  --fp-max: calc(var(--fp-value-max) * 1rem);
+
+  @supports (padding: clamp(1rem, 1vw, 1rem)) {
+    padding: clamp(
+      var(--fp-min),
+      calc((var(--fp-vw-multi) * 100vw) + (var(--fp-base-offset) * 1rem)),
+      var(--fp-max)
+    );
+  }
+
+  @supports not (padding: clamp(1rem, 1vw, 1rem)) {
+    padding: var(--fp-min);
+
+    @media screen and (min-width: var(--breakpoint-xs)) {
+      padding: calc((var(--fp-vw-multi) * 480 + var(--fp-base-offset)) * 1rem);
+    }
+
+    @media screen and (min-width: var(--breakpoint-7xl)) {
+      padding: var(--fp-max);
+    }
+  }
+}

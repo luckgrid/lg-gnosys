@@ -1,0 +1,430 @@
+:root {
+	/* Color Palette - OKLCH */
+	@supports (color: oklch(50% 0 0)) {
+		/* Monochrome */
+		--cp-black: oklch(0% 0 0); /* #000000 */
+		--cp-dark-gray: oklch(25% 0 0); /* #222222 */
+		--cp-gray: oklch(50% 0 0); /* #636363 */
+		--cp-light-gray: oklch(75% 0 0); /* #aeaeae */
+		--cp-white: oklch(100% 0 0); /* #ffffff */
+
+		/* ROYGBIV */
+		/* --cp-red-violet: */
+		--cp-red: oklch(63% 0.25 25); /* #fd122e */
+		--cp-red-orange: oklch(64% 0.24 32); /* #fc3006 */
+		/* --cp-orange-red: */
+		/* --cp-orange: */
+		/* --cp-orange-yellow: */
+		/* --cp-yellow-orange: */
+		/* --cp-yellow: */
+		/* --cp-yellow-green: */
+		--cp-green-yellow: oklch(79% 0.21 130); /* #8cd30e */
+		/* --cp-green: */
+		--cp-green-blue: oklch(73% 0.14 170); /* #1cc39a */
+		/* --cp-blue-green: */
+		--cp-blue: oklch(70% 0.149 237); /* #15aaef */
+		/* --cp-blue-indigo: */
+		--cp-indigo-blue: oklch(56% 0.24 277); /* #5b54fc */
+		/* --cp-indigo: */
+		--cp-indigo-violet: oklch(50% 0.25 285); /* #6130e7 */
+		/* --cp-violet-indigo: */
+		/* --cp-violet: */
+		/* --cp-violet-red: */
+
+		/* Light Gray */
+		--cp-light-gray-0: oklch(98% 0 0); /* #f8f8f8 */
+		--cp-light-gray-1: oklch(96% 0 0); /* #f2f2f2 */
+		--cp-light-gray-2: oklch(94% 0 0); /* #ebebeb */
+		--cp-light-gray-3: oklch(92% 0 0); /* #e4e4e4 */
+		--cp-light-gray-4: oklch(90% 0 0); /* #dedede */
+		--cp-light-gray-5: oklch(87% 0 0); /* #d4d4d4 */
+		--cp-light-gray-6: oklch(84% 0 0); /* #cacaca */
+		--cp-light-gray-7: oklch(80% 0 0); /* #bebebe */
+		--cp-light-gray-8: oklch(77% 0 0); /* #b4b4b4 */
+		--cp-light-gray-9: oklch(74% 0 0); /* #ababab */
+		--cp-light-gray-10: oklch(70% 0 0); /* #9e9e9e */
+
+		/* Dark Gray */
+		--cp-dark-gray-0: oklch(12% 0 0); /* #060606 */
+		--cp-dark-gray-1: oklch(18% 0 0); /* #121212 */
+		--cp-dark-gray-2: oklch(22% 0 0); /* #1b1b1b */
+		--cp-dark-gray-3: oklch(26% 0 0); /* #242424 */
+		--cp-dark-gray-4: oklch(30% 0 0); /* #2e2e2e */
+		--cp-dark-gray-5: oklch(32% 0 0); /* #333333 */
+		--cp-dark-gray-6: oklch(36% 0 0); /* #3d3d3d */
+		--cp-dark-gray-7: oklch(40% 0 0); /* #484848 */
+		--cp-dark-gray-8: oklch(44% 0 0); /* #525252 */
+		--cp-dark-gray-9: oklch(48% 0 0); /* #5d5d5d */
+		--cp-dark-gray-10: oklch(52% 0 0); /* #696969 */
+
+		/* Light Red */
+		--cp-light-red-10: oklch(70% 0.19 25); /* #ff645f */
+
+		/* Dark Red */
+		--cp-dark-red-10: oklch(56% 0.22 25); /* #d81327 */
+
+		/* Light Green Yellow */
+		--cp-light-green-yellow-0: oklch(0.99 0.02 130); /* #f7fff1 */
+		--cp-light-green-yellow-10: oklch(81% 0.21 130); /* #92da20 */
+
+		/* Dark Green Yellow */
+		--cp-dark-green-yellow-0: oklch(16% 0.04 130); /* #081001 */
+		--cp-dark-green-yellow-1: oklch(20% 0.05 130); /* #0e1a01 */
+		--cp-dark-green-yellow-2: oklch(26% 0.07 130); /* #182a00 */
+		--cp-dark-green-yellow-3: oklch(32% 0.08 130); /* #253a06 */
+		--cp-dark-green-yellow-4: oklch(36% 0.09 130); /* #2d4608 */
+		--cp-dark-green-yellow-5: oklch(40% 0.1 130); /* #35520b */
+		--cp-dark-green-yellow-6: oklch(46% 0.12 130); /* #416407 */
+		--cp-dark-green-yellow-7: oklch(50% 0.13 130); /* #4a710a */
+		--cp-dark-green-yellow-8: oklch(56% 0.15 130); /* #568502 */
+		--cp-dark-green-yellow-9: oklch(60% 0.16 130); /* #5f9205 */
+		--cp-dark-green-yellow-10: oklch(64% 0.17 130); /* #699f08 */
+
+		/* Light Green Blue */
+		--cp-light-green-blue-0: oklch(0.99 0.01 170); /* #f6fefb */
+		--cp-light-green-blue-10: oklch(75% 0.14 170); /* #2acaa0 */
+
+		/* Dark Green Blue */
+		--cp-dark-green-blue-0: oklch(8% 0.01 170); /* #010202 */
+		--cp-dark-green-blue-1: oklch(16% 0.03 170); /* #01110b */
+		--cp-dark-green-blue-2: oklch(23% 0.04 170); /* #05231a */
+		--cp-dark-green-blue-3: oklch(28% 0.05 170); /* #073125 */
+		--cp-dark-green-blue-4: oklch(33% 0.06 170); /* #093f31 */
+		--cp-dark-green-blue-5: oklch(38% 0.07 170); /* #0c4e3d */
+		--cp-dark-green-blue-6: oklch(43% 0.08 170); /* #0e5e49 */
+		--cp-dark-green-blue-7: oklch(48% 0.09 170); /* #116e56 */
+		--cp-dark-green-blue-8: oklch(53% 0.1 170); /* #137e63 */
+		--cp-dark-green-blue-9: oklch(58% 0.11 170); /* #168f70 */
+		--cp-dark-green-blue-10: oklch(63% 0.12 170); /* #18a07e */
+
+		/* Light Blue */
+		--cp-light-blue-0: oklch(98% 0.009 237); /* #f3f9fe */
+		--cp-light-blue-1: oklch(96% 0.019 237); /* #e6f4fd */
+		--cp-light-blue-2: oklch(94% 0.029 237); /* #daeffd */
+		--cp-light-blue-3: oklch(92% 0.039 237); /* #cde9fc */
+		--cp-light-blue-4: oklch(90% 0.049 237); /* #c0e4fb */
+		--cp-light-blue-5: oklch(88% 0.059 237); /* #b3defa */
+		--cp-light-blue-6: oklch(85% 0.079 237); /* #9cd6fb */
+		--cp-light-blue-7: oklch(82% 0.099 237); /* #83cefc */
+		--cp-light-blue-8: oklch(79% 0.119 237); /* #68c6fd */
+		--cp-light-blue-9: oklch(76% 0.139 237); /* #47bdfe */
+		--cp-light-blue-10: oklch(73% 0.159 237); /* #03b4fe */
+
+		/* Dark Blue */
+		--cp-dark-blue-0: oklch(10% 0.019 237); /* #000408 */
+		--cp-dark-blue-1: oklch(16% 0.029 237); /* #020f18 */
+		--cp-dark-blue-2: oklch(20% 0.039 237); /* #021825 */
+		--cp-dark-blue-3: oklch(26% 0.049 237); /* #072739 */
+		--cp-dark-blue-4: oklch(30% 0.059 237); /* #083248 */
+		--cp-dark-blue-5: oklch(36% 0.069 237); /* #10425d */
+		--cp-dark-blue-6: oklch(40% 0.079 237); /* #114d6d */
+		--cp-dark-blue-7: oklch(46% 0.099 237); /* #045f88 */
+		--cp-dark-blue-8: oklch(50% 0.109 237); /* #016b99 */
+		--cp-dark-blue-9: oklch(56% 0.119 237); /* #0d7db1 */
+		--cp-dark-blue-10: oklch(60% 0.129 237); /* #0a8ac3 */
+
+		/* Light Indigo Blue */
+		--cp-light-indigo-blue-0: oklch(98% 0.01 277); /* #f6f8ff */
+		--cp-light-indigo-blue-1: oklch(96% 0.02 277); /* #eef1ff */
+		--cp-light-indigo-blue-2: oklch(94% 0.03 277); /* #e6eaff */
+		--cp-light-indigo-blue-3: oklch(92% 0.04 277); /* #dde3ff */
+		--cp-light-indigo-blue-4: oklch(90% 0.05 277); /* #d5dcff */
+		--cp-light-indigo-blue-5: oklch(88% 0.06 277); /* #cdd5ff */
+		--cp-light-indigo-blue-6: oklch(84% 0.08 277); /* #bdc6ff */
+		--cp-light-indigo-blue-7: oklch(80% 0.11 277); /* #acb7ff */
+		--cp-light-indigo-blue-8: oklch(76% 0.13 277); /* #9ca9ff */
+		--cp-light-indigo-blue-9: oklch(72% 0.15 277); /* #8e9aff */
+		--cp-light-indigo-blue-10: oklch(68% 0.17 277); /* #808aff */
+
+		/* Dark Indigo Blue */
+		--cp-dark-indigo-blue-0: oklch(6% 0.03 277); /* #000005 */
+		--cp-dark-indigo-blue-1: oklch(12% 0.07 277); /* #040120 */
+		--cp-dark-indigo-blue-2: oklch(16% 0.1 277); /* #090036 */
+		--cp-dark-indigo-blue-3: oklch(20% 0.12 277); /* #10024a */
+		--cp-dark-indigo-blue-4: oklch(24% 0.14 277); /* #17055f */
+		--cp-dark-indigo-blue-5: oklch(28% 0.17 277); /* #1f0379 */
+		--cp-dark-indigo-blue-6: oklch(32% 0.2 277); /* #280094 */
+		--cp-dark-indigo-blue-7: oklch(36% 0.22 277); /* #3004ac */
+		--cp-dark-indigo-blue-8: oklch(40% 0.24 277); /* #380cc4 */
+		--cp-dark-indigo-blue-9: oklch(44% 0.24 277); /* #4025d1 */
+		--cp-dark-indigo-blue-10: oklch(48% 0.24 277); /* #4837e0 */
+	}
+
+	/* Color Palette Fallback - HEX */
+	@supports not (color: oklch(50% 0 0)) {
+		/* Monochrome */
+		--cp-black: #000000;
+		--cp-dark-gray: #222222;
+		--cp-gray: #636363;
+		--cp-light-gray: #aeaeae;
+		--cp-white: #ffffff;
+
+		/* ROYGBIV */
+		/* --cp-red-violet: */
+		--cp-red: #fd122e;
+		--cp-red-orange: #fc3006;
+		/* --cp-orange-red: */
+		/* --cp-orange: */
+		/* --cp-orange-yellow: */
+		/* --cp-yellow-orange: */
+		/* --cp-yellow: */
+		/* --cp-yellow-green: */
+		--cp-green-yellow: #8cd30e;
+		/* --cp-green: */
+		--cp-green-blue: #1cc39a;
+		/* --cp-blue-green: */
+		--cp-blue: #15aaef;
+		/* --cp-blue-indigo: */
+		--cp-indigo-blue: #5b54fc;
+		/* --cp-indigo: */
+		--cp-indigo-violet: #6130e7;
+		/* --cp-violet-indigo: */
+		/* --cp-violet: */
+		/* --cp-violet-red: */
+
+		/* Light Gray */
+		--cp-light-gray-0: #f8f8f8;
+		--cp-light-gray-1: #f2f2f2;
+		--cp-light-gray-2: #ebebeb;
+		--cp-light-gray-3: #e4e4e4;
+		--cp-light-gray-4: #dedede;
+		--cp-light-gray-5: #d4d4d4;
+		--cp-light-gray-6: #cacaca;
+		--cp-light-gray-7: #bebebe;
+		--cp-light-gray-8: #b4b4b4;
+		--cp-light-gray-9: #ababab;
+		--cp-light-gray-10: #9e9e9e;
+
+		/* Dark Gray */
+		--cp-dark-gray-0: #060606;
+		--cp-dark-gray-1: #121212;
+		--cp-dark-gray-2: #1b1b1b;
+		--cp-dark-gray-3: #242424;
+		--cp-dark-gray-4: #2e2e2e;
+		--cp-dark-gray-5: #333333;
+		--cp-dark-gray-6: #3d3d3d;
+		--cp-dark-gray-7: #484848;
+		--cp-dark-gray-8: #525252;
+		--cp-dark-gray-9: #5d5d5d;
+		--cp-dark-gray-10: #696969;
+
+		/* Light Red */
+		--cp-light-red-10: #ff645f;
+
+		/* Dark Red */
+		--cp-dark-red-10: #d81327;
+
+		/* Light Green Yellow */
+		--cp-light-green-yellow-0: #f7fff1;
+		--cp-light-green-yellow-10: #92da20;
+
+		/* Dark Green Yellow */
+		--cp-dark-green-yellow-0: #081001;
+		--cp-dark-green-yellow-1: #0e1a01;
+		--cp-dark-green-yellow-2: #182a00;
+		--cp-dark-green-yellow-3: #253a06;
+		--cp-dark-green-yellow-4: #2d4608;
+		--cp-dark-green-yellow-5: #35520b;
+		--cp-dark-green-yellow-6: #416407;
+		--cp-dark-green-yellow-7: #4a710a;
+		--cp-dark-green-yellow-8: #568502;
+		--cp-dark-green-yellow-9: #5f9205;
+		--cp-dark-green-yellow-10: #699f08;
+
+		/* Light Green Blue */
+		--cp-light-green-blue-0: #f6fefb;
+		--cp-light-green-blue-10: #2acaa0;
+
+		/* Dark Green Blue */
+		--cp-dark-green-blue-0: #010202;
+		--cp-dark-green-blue-1: #01110b;
+		--cp-dark-green-blue-2: #011a18;
+		--cp-dark-green-blue-3: #062a25;
+		--cp-dark-green-blue-4: #083231;
+		--cp-dark-green-blue-5: #0e4241;
+		--cp-dark-green-blue-6: #114d51;
+		--cp-dark-green-blue-7: #045f6a;
+		--cp-dark-green-blue-8: #016b79;
+		--cp-dark-green-blue-9: #0d7d91;
+		--cp-dark-green-blue-10: #0a8ac3;
+
+		/* Light Blue */
+		--cp-light-blue-0: #f3f9fe;
+		--cp-light-blue-1: #e6f4fd;
+		--cp-light-blue-2: #daeffd;
+		--cp-light-blue-3: #cde9fc;
+		--cp-light-blue-4: #c0e4fb;
+		--cp-light-blue-5: #b3defa;
+		--cp-light-blue-6: #9cd6fb;
+		--cp-light-blue-7: #83cefc;
+		--cp-light-blue-8: #68c6fd;
+		--cp-light-blue-9: #47bdfe;
+		--cp-light-blue-10: #03b4fe;
+
+		/* Dark Blue */
+		--cp-dark-blue-0: #000408;
+		--cp-dark-blue-1: #020f18;
+		--cp-dark-blue-2: #021825;
+		--cp-dark-blue-3: #072739;
+		--cp-dark-blue-4: #083248;
+		--cp-dark-blue-5: #10425d;
+		--cp-dark-blue-6: #114d6d;
+		--cp-dark-blue-7: #045f88;
+		--cp-dark-blue-8: #016b99;
+		--cp-dark-blue-9: #0d7db1;
+		--cp-dark-blue-10: #0a8ac3;
+
+		/* Light Indigo Blue */
+		--cp-light-indigo-blue-0: #f6f8ff;
+		--cp-light-indigo-blue-1: #eef1ff;
+		--cp-light-indigo-blue-2: #e6eaff;
+		--cp-light-indigo-blue-3: #dde3ff;
+		--cp-light-indigo-blue-4: #d5dcff;
+		--cp-light-indigo-blue-5: #cdd5ff;
+		--cp-light-indigo-blue-6: #bdc6ff;
+		--cp-light-indigo-blue-7: #acb7ff;
+		--cp-light-indigo-blue-8: #9ca9ff;
+		--cp-light-indigo-blue-9: #8e9aff;
+		--cp-light-indigo-blue-10: #808aff;
+
+		/* Dark Indigo Blue */
+		--cp-dark-indigo-blue-0: #000005;
+		--cp-dark-indigo-blue-1: #040120;
+		--cp-dark-indigo-blue-2: #090036;
+		--cp-dark-indigo-blue-3: #10024a;
+		--cp-dark-indigo-blue-4: #17055f;
+		--cp-dark-indigo-blue-5: #1f0379;
+		--cp-dark-indigo-blue-6: #280094;
+		--cp-dark-indigo-blue-7: #3004ac;
+		--cp-dark-indigo-blue-8: #380cc4;
+		--cp-dark-indigo-blue-9: #4025d1;
+		--cp-dark-indigo-blue-10: #4837e0;
+	}
+
+	/* Theme Colors - Light/Dark */
+	@supports (color: light-dark(white, black)) {
+		/* Backgrounds */
+		--cp-background-0: light-dark(var(--cp-white), var(--cp-black));
+		--cp-background-1: light-dark(var(--cp-light-gray-0), var(--cp-dark-gray-0));
+		--cp-background-2: light-dark(var(--cp-light-gray-1), var(--cp-dark-gray-1));
+		--cp-background-3: light-dark(var(--cp-light-gray-2), var(--cp-dark-gray-2));
+		--cp-background-4: light-dark(var(--cp-light-gray-3), var(--cp-dark-gray-3));
+		--cp-background-5: light-dark(var(--cp-light-gray-4), var(--cp-dark-gray-4));
+		--cp-background-6: light-dark(var(--cp-light-gray-5), var(--cp-dark-gray-5));
+		--cp-background-7: light-dark(var(--cp-light-gray-6), var(--cp-dark-gray-6));
+		--cp-background-8: light-dark(var(--cp-light-gray-7), var(--cp-dark-gray-7));
+		--cp-background-9: light-dark(var(--cp-light-gray-8), var(--cp-dark-gray-8));
+		--cp-background-10: light-dark(
+			var(--cp-light-gray-9),
+			var(--cp-dark-gray-9)
+		);
+		--cp-background-11: light-dark(
+			var(--cp-light-gray-10),
+			var(--cp-dark-gray-10)
+		);
+
+		/* Foregrounds */
+		--cp-foreground-0: light-dark(var(--cp-black), var(--cp-white));
+		--cp-foreground-1: light-dark(var(--cp-dark-gray-0), var(--cp-light-gray-0));
+		--cp-foreground-2: light-dark(var(--cp-dark-gray-1), var(--cp-light-gray-1));
+		--cp-foreground-3: light-dark(var(--cp-dark-gray-2), var(--cp-light-gray-2));
+		--cp-foreground-4: light-dark(var(--cp-dark-gray-3), var(--cp-light-gray-3));
+		--cp-foreground-5: light-dark(var(--cp-dark-gray-4), var(--cp-light-gray-4));
+		--cp-foreground-6: light-dark(var(--cp-dark-gray-5), var(--cp-light-gray-5));
+		--cp-foreground-7: light-dark(var(--cp-dark-gray-6), var(--cp-light-gray-6));
+		--cp-foreground-8: light-dark(var(--cp-dark-gray-7), var(--cp-light-gray-7));
+		--cp-foreground-9: light-dark(var(--cp-dark-gray-8), var(--cp-light-gray-8));
+		--cp-foreground-10: light-dark(
+			var(--cp-dark-gray-9),
+			var(--cp-light-gray-9)
+		);
+		--cp-foreground-11: light-dark(
+			var(--cp-dark-gray-10),
+			var(--cp-light-gray-10)
+		);
+
+		/* Brand */
+		--cp-primary: light-dark(var(--cp-green-blue), var(--cp-green-yellow));
+		--cp-secondary: light-dark(
+			var(--cp-dark-indigo-blue-10),
+			var(--cp-light-indigo-blue-10)
+		);
+
+		/* State/Status */
+		--cp-accent: light-dark(var(--cp-dark-blue-10), var(--cp-light-blue-10));
+		--cp-danger: light-dark(var(--cp-dark-red-10), var(--cp-light-red-10));
+	}
+
+	/* Theme Colors - Light/Dark Fallback */
+	@supports not (color: light-dark(white, black)) {
+		/* Light Colors */
+		@media (prefers-color-scheme: light) {
+			--cp-background-0: var(--cp-white);
+			--cp-background-1: var(--cp-light-gray-0);
+			--cp-background-2: var(--cp-light-gray-1);
+			--cp-background-3: var(--cp-light-gray-2);
+			--cp-background-4: var(--cp-light-gray-3);
+			--cp-background-5: var(--cp-light-gray-4);
+			--cp-background-6: var(--cp-light-gray-5);
+			--cp-background-7: var(--cp-light-gray-6);
+			--cp-background-8: var(--cp-light-gray-7);
+			--cp-background-9: var(--cp-light-gray-8);
+			--cp-background-10: var(--cp-light-gray-9);
+			--cp-background-11: var(--cp-light-gray-10);
+
+			--cp-foreground-0: var(--cp-black);
+			--cp-foreground-1: var(--cp-dark-gray-0);
+			--cp-foreground-2: var(--cp-dark-gray-1);
+			--cp-foreground-3: var(--cp-dark-gray-2);
+			--cp-foreground-4: var(--cp-dark-gray-3);
+			--cp-foreground-5: var(--cp-dark-gray-4);
+			--cp-foreground-6: var(--cp-dark-gray-5);
+			--cp-foreground-7: var(--cp-dark-gray-6);
+			--cp-foreground-8: var(--cp-dark-gray-7);
+			--cp-foreground-9: var(--cp-dark-gray-8);
+			--cp-foreground-10: var(--cp-dark-gray-9);
+			--cp-foreground-11: var(--cp-dark-gray-10);
+
+			--cp-primary: var(--cp-green-blue);
+			--cp-secondary: var(--cp-dark-indigo-blue-10);
+
+			--cp-accent: var(--cp-dark-blue-10);
+			--cp-danger: var(--cp-dark-red-10);
+		}
+
+		/* Dark Colors */
+		@media (prefers-color-scheme: dark) {
+			--cp-background-0: var(--cp-black);
+			--cp-background-1: var(--cp-dark-gray-0);
+			--cp-background-2: var(--cp-dark-gray-1);
+			--cp-background-3: var(--cp-dark-gray-2);
+			--cp-background-4: var(--cp-dark-gray-3);
+			--cp-background-5: var(--cp-dark-gray-4);
+			--cp-background-6: var(--cp-dark-gray-5);
+			--cp-background-7: var(--cp-dark-gray-6);
+			--cp-background-8: var(--cp-dark-gray-7);
+			--cp-background-9: var(--cp-dark-gray-8);
+			--cp-background-10: var(--cp-dark-gray-9);
+			--cp-background-11: var(--cp-dark-gray-10);
+
+			--cp-foreground-0: var(--cp-white);
+			--cp-foreground-1: var(--cp-light-gray-0);
+			--cp-foreground-2: var(--cp-light-gray-1);
+			--cp-foreground-3: var(--cp-light-gray-2);
+			--cp-foreground-4: var(--cp-light-gray-3);
+			--cp-foreground-5: var(--cp-light-gray-4);
+			--cp-foreground-6: var(--cp-light-gray-5);
+			--cp-foreground-7: var(--cp-light-gray-6);
+			--cp-foreground-8: var(--cp-light-gray-7);
+			--cp-foreground-9: var(--cp-light-gray-8);
+			--cp-foreground-10: var(--cp-light-gray-9);
+			--cp-foreground-11: var(--cp-light-gray-10);
+
+			--cp-primary: var(--cp-green-yellow);
+			--cp-secondary: var(--cp-light-indigo-blue-10);
+
+			--cp-accent: var(--cp-light-blue-10);
+			--cp-danger: var(--cp-light-red-10);
+		}
+	}
+}

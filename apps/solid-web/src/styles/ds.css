@@ -1,0 +1,12 @@
+@import "@ds/core/variants.css";
+
+@import "@ds/core/theme.css";
+@import "@ds/primitives/theme.css";
+
+@import "@ds/core/properties.css" layer(properties);
+@import "@ds/primitives/properties.css" layer(properties);
+
+@import "@ds/core/base.css" layer(base);
+
+@import "@ds/core/utilities.css";
+@import "@ds/primitives/utilities.css";

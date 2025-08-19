@@ -1,0 +1,40 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Build Outputs
+.astro
+.output
+.solid
+.turbo
+.vercel
+.vinxi
+build
+dist
+out
+
+# Cache
+.cache
+
+# Debug
+pnpm-debug.log*
+
+# Dependencies
+.pnp
+.pnp.js
+.npmrc
+node_modules
+
+# Environments (encrypt secret env variables, and keep keys safe - https://dotenvx.com)
+.env.keys
+
+# Test Outputs
+coverage
+
+# Timestamps
+app.config.timestamp_*.js
+
+# System Files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.pem

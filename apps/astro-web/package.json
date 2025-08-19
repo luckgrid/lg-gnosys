@@ -1,0 +1,45 @@
+{
+	"name": "astro-web",
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"env:debug": "dotenvx get --all --pretty-print",
+		"env:dev": "pnpm env:debug && dotenvx run --debug -f .env* --",
+		"astro": "astro",
+		"dev": "pnpm env:dev astro dev --port $(dotenvx get PORT)",
+		"build": "astro check && dotenvx run -- astro build",
+		"analyze": "ANALYZE=true pnpm build",
+		"start": "dotenvx run -- astro dev --port $(dotenvx get PORT)",
+		"preview": "astro preview",
+		"clean": "git clean -xdf .astro .turbo dist node_modules"
+	},
+	"dependencies": {
+		"@astrojs/check": "catalog:",
+		"@astrojs/mdx": "catalog:",
+		"@astrojs/rss": "catalog:",
+		"@astrojs/sitemap": "catalog:",
+		"@astrojs/solid-js": "catalog:",
+		"@lib/markdown": "workspace:*",
+		"@ui/solid": "workspace:*",
+		"@utils/ui": "workspace:*",
+		"astro": "catalog:",
+		"astro-icon": "catalog:",
+		"astro-robots": "catalog:",
+		"astro-seo-meta": "catalog:",
+		"sharp": "^0.34.3",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@configs/biome": "workspace:*",
+		"@configs/env": "workspace:*",
+		"@dotenvx/dotenvx": "catalog:",
+		"@ds/core": "workspace:*",
+		"@ds/primitives": "workspace:*",
+		"@ds/ui": "workspace:*",
+		"@tailwindcss/vite": "catalog:",
+		"@utils/app": "workspace:*",
+		"tailwindcss": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

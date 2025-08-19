@@ -1,0 +1,13 @@
+@theme inline {
+  --color-nav: var(--cp-background-1);
+  --color-nav-border: var(--cp-background-9);
+  --color-nav-ring: var(--cp-foreground-9);
+  --color-nav-foreground: var(--cp-foreground-1);
+
+  --spacing-nav-1: var(--fs-nav-1);
+  --spacing-nav-2: var(--fs-nav-2);
+  --spacing-nav-3: var(--fs-nav-3);
+  --spacing-nav-4: var(--fs-nav-4);
+  --spacing-nav-5: var(--fs-nav-5);
+  --spacing-nav-6: var(--fs-nav-6);
+}

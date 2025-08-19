@@ -1,0 +1,56 @@
+@utility action {
+  --action-outline-style: var(--tw-outline-style, solid);
+  --action-outline-offset: var(--outline-offset-3, 4px);
+  --action-outline-width: var(--outline-width-0\.5, 1.5px);
+
+  cursor: pointer;
+  touch-action: manipulation;
+  outline-offset: var(--action-outline-offset);
+
+  &:focus-visible {
+    outline-width: var(--action-outline-width);
+
+    &[aria-invalid="true"] {
+      outline-style: var(--action-outline-style);
+      outline-width: 0px;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* Utility to set base action colors to elements or components */
+@utility action-* {
+  --alpha: calc(--modifier(integer) * 1%);
+
+  outline-color: --alpha(--value(--color-*-ring, [*]) / var(--alpha, 100%));
+  border-color: --alpha(--value(--color-*-border, [*]) / var(--alpha, 100%));
+  background-color: --alpha(--value(--color-*, [*]) / var(--alpha, 100%));
+  color: --value(--color-*-foreground);
+
+  &:hover {
+    outline-color: transparent;
+    border-color: transparent;
+    background-color: --alpha(--value(--color-*, [*]) / 85%);
+  }
+
+  &:active {
+    outline-color: --alpha(--value(--color-*-ring, [*]) / 100%);
+    border-color: --alpha(--value(--color-*-border, [*]) / 100%);
+    background-color: --alpha(--value(--color-*, [*]) / var(--alpha, 100%));
+  }
+
+  &:focus-visible {
+    outline-color: --alpha(--value(--color-*-ring, [*]) / 100%);
+    border-color: --alpha(--value(--color-*-border, [*]) / 100%);
+  }
+
+  &:disabled {
+    outline-color: transparent;
+    border-color: --alpha(--value(--color-*-border, [*]) / var(--alpha, 75%));
+    background-color: --alpha(--value(--color-*, [*]) / var(--alpha, 75%));
+  }
+}

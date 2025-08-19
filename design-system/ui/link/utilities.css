@@ -1,0 +1,19 @@
+@utility nav-link {
+  text-decoration: none;
+
+  &:active {
+    text-decoration: underline;
+  }
+}
+
+@utility text-link {
+  text-decoration: underline;
+}
+
+/* Link Colors */
+
+@utility link-* {
+  --alpha: calc(--modifier(integer, number) * 1%);
+  --link-foreground: --alpha(--value(--color-*, [*]) / var(--alpha, 100%));
+  --link-outline: --alpha(--value(--color-*, [*]) / var(--alpha, 100%));
+}

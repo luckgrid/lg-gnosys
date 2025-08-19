@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "astro-build.astro-vscode",
+    "biomejs.biome",
+    "bradlc.vscode-tailwindcss",
+    "dotenv.dotenvx-vscode",
+    "github.vscode-github-actions",
+    "mikestead.dotenv",
+    "solidjs-community.solid-snippets",
+    "unifiedjs.vscode-mdx"
+  ],
+  "unwantedRecommendations": []
+}

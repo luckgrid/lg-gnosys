@@ -1,0 +1,86 @@
+@theme inline {
+  /* Monochrome */
+  --color-black: var(--cp-black);
+  --color-dark-gray: var(--cp-dark-gray);
+  --color-gray: var(--cp-gray);
+  --color-light-gray: var(--cp-light-gray);
+  --color-white: var(--cp-white);
+
+  /* ROYGBIV */
+  --color-red: var(--cp-red);
+  --color-red-orange: var(--cp-red-orange);
+  --color-green-yellow: var(--cp-green-yellow);
+  --color-green-blue: var(--cp-green-blue);
+  --color-blue: var(--cp-blue);
+  --color-indigo-blue: var(--cp-indigo-blue);
+  --color-indigo-violet: var(--cp-indigo-violet);
+
+  /* Backgrounds */
+  --color-background-0: var(--cp-background-0);
+  --color-background-1: var(--cp-background-1);
+  --color-background-2: var(--cp-background-2);
+  --color-background-3: var(--cp-background-3);
+  --color-background-4: var(--cp-background-4);
+  --color-background-5: var(--cp-background-5);
+  --color-background-6: var(--cp-background-6);
+  --color-background-7: var(--cp-background-7);
+  --color-background-8: var(--cp-background-8);
+  --color-background-9: var(--cp-background-9);
+  --color-background-10: var(--cp-background-10);
+  --color-background-11: var(--cp-background-11);
+
+  /* Foregrounds */
+  --color-foreground-0: var(--cp-foreground-0);
+  --color-foreground-1: var(--cp-foreground-1);
+  --color-foreground-2: var(--cp-foreground-2);
+  --color-foreground-3: var(--cp-foreground-3);
+  --color-foreground-4: var(--cp-foreground-4);
+  --color-foreground-5: var(--cp-foreground-5);
+  --color-foreground-6: var(--cp-foreground-6);
+  --color-foreground-7: var(--cp-foreground-7);
+  --color-foreground-8: var(--cp-foreground-8);
+  --color-foreground-9: var(--cp-foreground-9);
+  --color-foreground-10: var(--cp-foreground-10);
+  --color-foreground-11: var(--cp-foreground-11);
+
+  /* Brand */
+
+  --color-neutral: var(--cp-foreground-0);
+  --color-neutral-foreground: var(--cp-background-0);
+
+  --color-primary: var(--cp-primary);
+  --color-primary-foreground: var(--cp-foreground-0);
+
+  --color-secondary: var(--cp-secondary);
+  --color-secondary-foreground: var(--cp-background-0);
+
+  /* State/Status */
+
+  --color-accent: var(--cp-accent);
+  --color-accent-foreground: var(--cp-background-0);
+
+  --color-danger: var(--cp-danger);
+  --color-danger-foreground: var(--cp-background-0);
+
+  /* UI */
+
+  --color-background: var(--cp-background-2);
+  --color-border: var(--cp-background-9);
+  --color-ring: var(--cp-foreground-9);
+  --color-foreground: var(--cp-foreground-2);
+
+  --color-card: var(--cp-background-4);
+  --color-card-border: var(--cp-background-8);
+  --color-card-ring: var(--cp-foreground-8);
+  --color-card-foreground: var(--cp-foreground-4);
+
+  --color-popover: var(--cp-background-5);
+  --color-popover-border: var(--cp-background-10);
+  --color-popover-ring: var(--cp-foreground-10);
+  --color-popover-foreground: var(--cp-foreground-5);
+
+  --color-muted: var(--cp-background-6);
+  --color-muted-border: var(--cp-foreground-11);
+  --color-muted-ring: var(--cp-background-11);
+  --color-muted-foreground: var(--cp-foreground-6);
+}

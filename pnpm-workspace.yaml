@@ -1,0 +1,37 @@
+packages:
+  - apps/*
+  - configs/*
+  - design-system/*
+  - integrations/*
+  - packages/*
+  - services/*
+  - ui/*
+  - utils/*
+
+catalog:
+  '@astrojs/check': ^0.9.4
+  '@astrojs/mdx': ^4.3.4
+  '@astrojs/rss': ^4.0.12
+  '@astrojs/sitemap': ^3.5.0
+  '@astrojs/solid-js': ^5.1.0
+  '@biomejs/biome': ^2.2.0
+  '@dotenvx/dotenvx': ^1.48.4
+  '@solidjs/meta': ^0.29.4
+  '@solidjs/router': ^0.15.3
+  '@solidjs/start': ^1.1.7
+  '@tailwindcss/vite': ^4.1.12
+  '@types/node': ^22.17.2
+  astro: ^5.13.2
+  astro-icon: ^1.1.5
+  astro-robots: ^2.3.1
+  astro-seo-meta: ^5.2.0
+  solid-js: ^1.9.9
+  tailwindcss: ^4.1.12
+  typescript: ^5.9.2
+  ultracite: ^5.2.4
+  vinxi: ^0.5.8
+  vite: ^7.1.2
+  vite-plugin-solid: ^2.11.8
+  vite-tsconfig-paths: ^5.1.4
+  vitest: ^3.2.4
+  zod: ^4.0.17

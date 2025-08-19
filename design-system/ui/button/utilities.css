@@ -1,0 +1,85 @@
+/* Button Sizes */
+
+@utility button-sm {
+  --button-size: var(--spacing-media-2);
+  --button-gap: var(--spacing-action-2);
+  --button-py: var(--spacing-action-4);
+  --button-px: var(--spacing-action-6);
+  --button-outline-offset: var(--outline-offset-2);
+  --button-outline-width: var(--outline-width-0\.5);
+  --button-shadow: var(--shadow-sm);
+  --button-border-width: var(--border-width-0\.5);
+  --button-radius: var(--radius-1);
+  --button-font-size: var(--text-caption);
+
+  &:is(.button-pill) {
+    --button-px: var(--spacing-action-8);
+  }
+}
+
+@utility button-md {
+  --button-size: var(--spacing-media-4);
+  --button-gap: var(--spacing-action-4);
+  --button-py: var(--spacing-action-6);
+  --button-px: var(--spacing-action-8);
+  --button-outline-offset: var(--outline-offset-4);
+  --button-outline-width: var(--outline-width-2);
+  --button-shadow: var(--shadow-md);
+  --button-border-width: var(--border-width-2);
+  --button-radius: var(--radius-3);
+  --button-font-size: var(--text-body);
+
+  &:is(.button-pill) {
+    --button-px: var(--spacing-action-10);
+  }
+}
+
+@utility button-lg {
+  --button-size: var(--spacing-media-5);
+  --button-gap: var(--spacing-action-5);
+  --button-py: var(--spacing-action-7);
+  --button-px: var(--spacing-action-9);
+  --button-outline-offset: var(--outline-offset-5);
+  --button-outline-width: var(--outline-width-3);
+  --button-shadow: var(--shadow-lg);
+  --button-border-width: var(--border-width-3);
+  --button-radius: var(--radius-4);
+  --button-font-size: var(--text-lead);
+
+  &:is(.button-pill) {
+    --button-px: var(--spacing-action-11);
+  }
+}
+
+@utility button-xl {
+  --button-size: var(--spacing-media-6);
+  --button-gap: var(--spacing-action-6);
+  --button-py: var(--spacing-action-8);
+  --button-px: var(--spacing-action-10);
+  --button-outline-offset: var(--outline-offset-6);
+  --button-outline-width: var(--outline-width-3);
+  --button-shadow: var(--shadow-xl);
+  --button-border-width: var(--border-width-3);
+  --button-radius: var(--radius-5);
+  --button-font-size: var(--text-subheading);
+
+  &:is(.button-pill) {
+    --button-px: var(--spacing-action-12);
+  }
+}
+
+/* Button Shapes */
+
+@utility button-pill {
+  --button-radius: calc(infinity * 1px);
+}
+
+/* Button Colors */
+
+@utility button-* {
+  --alpha: calc(--modifier(integer, number) * 1%);
+  --button-border: --alpha(--value(--color-*-border, [*]) / var(--alpha, 100%));
+  --button-background: --alpha(--value(--color-*, [*]) / var(--alpha, 100%));
+  --button-foreground: --value(--color-*-foreground);
+  --button-outline: --alpha(--value(--color-*-ring, [*]) / var(--alpha, 100%));
+}

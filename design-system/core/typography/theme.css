@@ -1,0 +1,142 @@
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  /* Fluid Text Scale */
+
+  --text-fs-5xs: var(--ts-5xs);
+  --text-fs-5xs--line-height: 1.125;
+  --text-fs-5xs--letter-spacing: initial;
+
+  --text-fs-4xs: var(--ts-4xs);
+  --text-fs-4xs--line-height: 1.25;
+  --text-fs-4xs--letter-spacing: initial;
+
+  --text-fs-3xs: var(--ts-3xs);
+  --text-fs-3xs--line-height: 1.375;
+  --text-fs-3xs--letter-spacing: initial;
+
+  --text-fs-2xs: var(--ts-2xs);
+  --text-fs-2xs--line-height: 1.5;
+  --text-fs-2xs--letter-spacing: initial;
+
+  --text-fs-xs: var(--ts-xs);
+  --text-fs-xs--line-height: 1;
+  --text-fs-xs--letter-spacing: initial;
+
+  --text-fs-sm: var(--ts-sm);
+  --text-fs-sm--line-height: 1;
+  --text-fs-sm--letter-spacing: initial;
+
+  --text-fs-base: var(--ts-base);
+  --text-fs-base--line-height: 1.5;
+  --text-fs-base--letter-spacing: initial;
+
+  --text-fs-md: var(--ts-md);
+  --text-fs-md--line-height: 1.5;
+  --text-fs-md--letter-spacing: initial;
+
+  --text-fs-lg: var(--ts-lg);
+  --text-fs-lg--line-height: 1.375;
+  --text-fs-lg--letter-spacing: initial;
+
+  --text-fs-xl: var(--ts-xl);
+  --text-fs-xl--line-height: 1.375;
+  --text-fs-xl--letter-spacing: initial;
+
+  --text-fs-2xl: var(--ts-2xl);
+  --text-fs-2xl--line-height: 1.25;
+  --text-fs-2xl--letter-spacing: initial;
+
+  --text-fs-3xl: var(--ts-3xl);
+  --text-fs-3xl--line-height: 1.25;
+  --text-fs-3xl--letter-spacing: initial;
+
+  --text-fs-4xl: var(--ts-4xl);
+  --text-fs-4xl--line-height: 1.125;
+  --text-fs-4xl--letter-spacing: initial;
+
+  --text-fs-5xl: var(--ts-5xl);
+  --text-fs-5xl--line-height: 1.125;
+  --text-fs-5xl--letter-spacing: initial;
+
+  --text-fs-6xl: var(--ts-6xl);
+  --text-fs-6xl--line-height: 1;
+  --text-fs-6xl--letter-spacing: initial;
+
+  --text-fs-7xl: var(--ts-7xl);
+  --text-fs-7xl--line-height: 1;
+  --text-fs-7xl--letter-spacing: initial;
+
+  /* Semantic Text Scale */
+
+  --text-legal: var(--text-fs-2xs);
+  --text-legal--line-height: var(--text-fs-2xs--line-height);
+  --text-legal--letter-spacing: var(--text-fs-2xs--letter-spacing);
+  --text-legal--font-weight: var(--font-weight-light);
+
+  --text-caption: var(--text-fs-xs);
+  --text-caption--line-height: var(--text-fs-xs--line-height);
+  --text-caption--letter-spacing: var(--text-fs-xs--letter-spacing);
+  --text-caption--font-weight: var(--font-weight-normal);
+
+  --text-label: var(--text-fs-sm);
+  --text-label--line-height: var(--text-fs-sm--line-height);
+  --text-label--letter-spacing: var(--text-fs-sm--letter-spacing);
+  --text-label--font-weight: var(--font-weight-medium);
+
+  --text-body: var(--text-fs-base);
+  --text-body--line-height: var(--text-fs-base--line-height);
+  --text-body--letter-spacing: var(--text-fs-base--letter-spacing);
+  --text-body--font-weight: var(--font-weight-normal);
+
+  --text-lead: var(--text-fs-md);
+  --text-lead--line-height: var(--text-fs-md--line-height);
+  --text-lead--letter-spacing: var(--text-fs-md--letter-spacing);
+  --text-lead--font-weight: var(--font-weight-medium);
+
+  --text-subheading: var(--text-fs-lg);
+  --text-subheading--line-height: var(--text-fs-lg--line-height);
+  --text-subheading--letter-spacing: var(--text-fs-lg--letter-spacing);
+  --text-subheading--font-weight: var(--font-weight-semibold);
+
+  --text-subtitle: var(--text-fs-xl);
+  --text-subtitle--line-height: var(--text-fs-xl--line-height);
+  --text-subtitle--letter-spacing: var(--text-fs-xl--letter-spacing);
+  --text-subtitle--font-weight: var(--font-weight-semibold);
+
+  --text-headline: var(--text-fs-2xl);
+  --text-headline--line-height: var(--text-fs-2xl--line-height);
+  --text-headline--letter-spacing: var(--text-fs-2xl--letter-spacing);
+  --text-headline--font-weight: var(--font-weight-bold);
+
+  --text-heading: var(--text-fs-3xl);
+  --text-heading--line-height: var(--text-fs-3xl--line-height);
+  --text-heading--letter-spacing: var(--text-fs-3xl--letter-spacing);
+  --text-heading--font-weight: var(--font-weight-bold);
+
+  --text-title: var(--text-fs-4xl);
+  --text-title--line-height: var(--text-fs-4xl--line-height);
+  --text-title--letter-spacing: var(--text-fs-4xl--letter-spacing);
+  --text-title--font-weight: var(--font-weight-bold);
+
+  --text-callout: var(--text-fs-5xl);
+  --text-callout--line-height: var(--text-fs-5xl--line-height);
+  --text-callout--letter-spacing: var(--text-fs-5xl--letter-spacing);
+  --text-callout--font-weight: var(--font-weight-extrabold);
+
+  --text-hero: var(--text-fs-6xl);
+  --text-hero--line-height: var(--text-fs-6xl--line-height);
+  --text-hero--letter-spacing: var(--text-fs-6xl--letter-spacing);
+  --text-hero--font-weight: var(--font-weight-extrabold);
+
+  --text-epic: var(--text-fs-7xl);
+  --text-epic--line-height: var(--text-fs-7xl--line-height);
+  --text-epic--letter-spacing: var(--text-fs-7xl--letter-spacing);
+  --text-epic--font-weight: var(--font-weight-black);
+}
