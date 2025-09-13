@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 // Infrastructure environment variables - includes variables that're predefined and/or required by your infrastructure.
 
@@ -17,7 +17,7 @@ export const infraEnvSchema = z.object({
   PORT: z.coerce.number(),
   HOST: z.string().optional(),
   // Node
-  NODE_ENV: z.enum(['development', 'production', 'test']).optional(),
+  NODE_ENV: z.enum(["development", "production", "test"]).optional(),
   // NOTE: Uncomment these to disable tracking from external libraries (i.e. Vercel)
   // Turbo Telemetry - https://turborepo.com/docs/telemetry
   // TURBO_TELEMETRY_DEBUG: z.coerce.number().default(1),

@@ -1,0 +1,28 @@
+---
+import { getEntry, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import PostLayout from "~/layouts/post.astro";
+import { getAllPosts } from "~/utils/posts";
+
+export const getStaticPaths = (async () => {
+	const blogEntries = await getAllPosts();
+	return blogEntries.map((post) => ({
+		params: { slug: post.id },
+	}));
+}) satisfies GetStaticPaths;
+
+// Get the post using getEntry() instead of static props
+const { slug } = Astro.params;
+const post = await getEntry("posts", slug);
+
+if (!post) {
+	return Astro.redirect("/404");
+}
+
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const readingTime: string = remarkPluginFrontmatter.readingTime;
+---
+
+<PostLayout post={post} headings={headings} readingTime={readingTime}>
+  <Content />
+</PostLayout>

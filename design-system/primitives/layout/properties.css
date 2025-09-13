@@ -96,11 +96,36 @@
 	@supports (padding: clamp(1rem, 1vw, 1rem)) {
 		--fs-layout-1: clamp(1.5rem, 1.1538rem + 1.1538vw, 3rem); /* 24px → 48px */
 		--fs-layout-2: clamp(1.5rem, 0.4615rem + 3.4615vw, 6rem); /* 24px → 96px */
-		--fs-layout-3: clamp(1.5rem, -0.2308rem + 5.7692vw, 9rem); /* 24px → 144px */
-		--fs-layout-4: clamp(3rem, 1.2692rem + 5.7692vw, 10.5rem); /* 48px → 168px */
-		--fs-layout-5: clamp(4.5rem, 2.7692rem + 5.7692vw, 12rem); /* 72px → 192px */
-		--fs-layout-6: clamp(6rem, 4.2692rem + 5.7692vw, 13.5rem); /* 96px → 216px */
-		--fs-layout-7: clamp(7.5rem, 5.7692rem + 5.7692vw, 15rem); /* 120px → 240px */
+		--fs-layout-3: clamp(
+			1.5rem,
+			-0.2308rem +
+			5.7692vw,
+			9rem
+		); /* 24px → 144px */
+		--fs-layout-4: clamp(
+			3rem,
+			1.2692rem +
+			5.7692vw,
+			10.5rem
+		); /* 48px → 168px */
+		--fs-layout-5: clamp(
+			4.5rem,
+			2.7692rem +
+			5.7692vw,
+			12rem
+		); /* 72px → 192px */
+		--fs-layout-6: clamp(
+			6rem,
+			4.2692rem +
+			5.7692vw,
+			13.5rem
+		); /* 96px → 216px */
+		--fs-layout-7: clamp(
+			7.5rem,
+			5.7692rem +
+			5.7692vw,
+			15rem
+		); /* 120px → 240px */
 	}
 
 	/* Fluid Layout Spacing Fallback */

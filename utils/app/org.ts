@@ -1,5 +1,5 @@
-import { getEmail } from '@utils/app';
-import type { Entity, Env } from '@utils/app/types';
+import { getEmail } from "@utils/app";
+import type { Entity, Env } from "@utils/app/types";
 
 export type Org = Entity;
 
@@ -30,7 +30,7 @@ export function getOrgUrl(env: Env): string {
       : `https://${env.APP_PRODUCTION_DOMAIN}`;
   }
 
-  return '';
+  return "";
 }
 
 // Get app organization from env
@@ -39,7 +39,7 @@ export function getOrg(env: Env): Org {
     name: (env.APP_ORG_NAME ||
       env.APP_SHORTNAME ||
       env.APP_NAME ||
-      '') as string,
+      "") as string,
     email: getOrgEmail(env),
     phone: env.APP_ORG_PHONE,
     url: getOrgUrl(env),

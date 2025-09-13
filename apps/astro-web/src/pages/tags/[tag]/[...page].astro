@@ -1,0 +1,90 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+import PostCard from "~/components/blog/post-card.astro";
+import Pagination from "~/components/pagination.astro";
+import Layout from "~/layouts/app.astro";
+import { collectionDateSort } from "~/utils/date";
+import { getAllPosts } from "~/utils/posts";
+import { getTagMeta, getUniqueTags } from "~/utils/tags";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const allPosts = await getAllPosts();
+	const sortedPosts = allPosts.sort(collectionDateSort);
+	const uniqueTags = getUniqueTags(sortedPosts);
+
+	return uniqueTags.flatMap((tag) => {
+		const postsWithTag = sortedPosts.filter((post) =>
+			post.data.tags.includes(tag),
+		);
+		return paginate(postsWithTag, {
+			pageSize: 10,
+			params: { tag },
+		});
+	});
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props as Props;
+const { tag } = Astro.params;
+const tagMeta = await getTagMeta(tag);
+
+const TagContent = tagMeta ? (await render(tagMeta)).Content : null;
+
+const meta = {
+	description:
+		tagMeta?.data.description ?? `View all posts with the tag - ${tag}`,
+	title: tagMeta?.data.title ?? `Posts about ${tag}`,
+};
+
+const paginationProps = {
+	...(page.url.prev && {
+		prevUrl: {
+			text: "← Previous Tags",
+			url: page.url.prev,
+		},
+	}),
+	...(page.url.next && {
+		nextUrl: {
+			text: "Next Tags →",
+			url: page.url.next,
+		},
+	}),
+};
+---
+
+<Layout meta={meta}>
+	<main class="flex-box layout-container py-layout-2 gap-layout-1">
+    <header class="flex-box gap-display-2 py-display-4">
+      <nav class="mb-8" aria-label="Breadcrumbs">
+        <ul class="flex gap-nav-2 items-center">
+          <li class="flex items-center">
+            <a class="text-accent" href="/tags/">Tags</a>
+          </li>
+          <li aria-current="page" class=""><span aria-hidden="true">#</span>{tag}</li>
+        </ul>
+      </nav>
+
+      <h1 class="title capitalize">{tagMeta?.data.title ?? `Posts about ${tag}`}</h1>
+    </header>
+
+    <div class="prose prose-sm prose-cactus mb-16 max-w-none">
+      {tagMeta?.data.description && <p>{tagMeta.data.description}</p>}
+      {TagContent && <TagContent />}
+    </div>
+
+    <ul class="space-y-box-4">
+      {
+        page.data.map((p) => (
+          <li class="grid gap-box-2">
+            <PostCard as="h2" post={p} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <Pagination {...paginationProps} />
+  </main>
+</Layout>

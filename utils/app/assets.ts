@@ -1,4 +1,4 @@
-import type { Env } from '@utils/app/types';
+import type { Env } from "@utils/app/types";
 
 /**
  * ============================================================================
@@ -33,8 +33,8 @@ export type Asset = {
  * ```
  */
 export function getAsset(
-  url: Asset['url'],
-  sizes: Asset['sizes'] = '',
+  url: Asset["url"],
+  sizes: Asset["sizes"] = "",
   overrides?: Partial<Asset>
 ): Asset {
   // Convert url prop to a string, if it's not already one
@@ -42,7 +42,7 @@ export function getAsset(
   // Insert size into filename before the file extension if size provided
   const assetUrl = sizes
     ? (() => {
-        const lastDotIndex = stringUrl.lastIndexOf('.');
+        const lastDotIndex = stringUrl.lastIndexOf(".");
         // If no dot found, insert size before the file extension
         return lastDotIndex === -1
           ? `${stringUrl}-${sizes}`
@@ -76,8 +76,8 @@ export function getAsset(
  * ```
  */
 export function getAssets(
-  url: Asset['url'],
-  sizes: Asset['sizes'] = '',
+  url: Asset["url"],
+  sizes: Asset["sizes"] = "",
   overrides?: Partial<Asset>
 ): Asset[] {
   // If no sizes provided, return single asset without size modifications
@@ -86,7 +86,7 @@ export function getAssets(
   }
 
   // Split sizes and return a list of assets with size modifications
-  const assetSizes = sizes.split(',').map((size) => size.trim());
+  const assetSizes = sizes.split(",").map((size) => size.trim());
 
   return assetSizes.map((size) => getAsset(url, size, overrides));
 }
@@ -105,7 +105,7 @@ export function getAssets(
 export type Icon = Asset & {
   rel?: string;
   media?: string;
-  fetchPriority?: 'high' | 'low' | 'auto';
+  fetchPriority?: "high" | "low" | "auto";
 };
 
 /**
@@ -117,7 +117,7 @@ export type Icon = Asset & {
  * @returns Icon object with size-specific URL if size provided
  */
 export function getIcon(
-  asset: Pick<Asset, 'url' | 'sizes'>,
+  asset: Pick<Asset, "url" | "sizes">,
   overrides?: Partial<Icon>
 ): Icon {
   return getAsset(asset.url, asset.sizes, overrides) as Icon;
@@ -132,7 +132,7 @@ export function getIcon(
  * @returns Array of icon objects
  */
 export function getIcons(
-  asset: Pick<Asset, 'url' | 'sizes'>,
+  asset: Pick<Asset, "url" | "sizes">,
   overrides?: Partial<Icon>
 ): Icon[] {
   return getAssets(asset.url, asset.sizes, overrides) as Icon[];
@@ -150,8 +150,8 @@ export function getAppleTouchIcons(env: Env): Icon[] {
       url: env.APP_APPLE_ICON,
     },
     {
-      rel: 'apple-touch-icon',
-      sizes: '180x180',
+      rel: "apple-touch-icon",
+      sizes: "180x180",
     }
   );
 }
@@ -168,8 +168,8 @@ export function getFavicons(env: Env): Icon[] {
       url: env.APP_FAVICON,
     },
     {
-      type: 'image/svg+xml',
-      sizes: 'any',
+      type: "image/svg+xml",
+      sizes: "any",
     }
   );
 }
@@ -184,7 +184,7 @@ export function getManifestIcons(env: Env): Icon[] {
   return getIcons(
     { url: env.APP_MANIFEST_ICON, sizes: env.APP_MANIFEST_ICON_SIZES },
     {
-      type: 'image/png',
+      type: "image/png",
     }
   );
 }
@@ -225,7 +225,7 @@ export type Image = Asset & {
  * @returns Image object with size-specific URL if size provided
  */
 export function getImage(
-  asset: Pick<Asset, 'url' | 'sizes'>,
+  asset: Pick<Asset, "url" | "sizes">,
   overrides?: Partial<Image>
 ): Image {
   return getAsset(asset.url, asset.sizes, overrides) as Image;
@@ -240,7 +240,7 @@ export function getImage(
  * @returns Array of image objects
  */
 export function getImages(
-  asset: Pick<Asset, 'url' | 'sizes'>,
+  asset: Pick<Asset, "url" | "sizes">,
   overrides?: Partial<Image>
 ): Image[] {
   return getAssets(asset.url, asset.sizes, overrides) as Image[];

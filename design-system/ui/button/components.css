@@ -13,7 +13,11 @@
 	);
 	--button-border-width: var(--border-width-1, 0.0625rem);
 	--button-radius: var(--radius-2, --radius-md, 0.25rem);
-	--button-border: var(--color-action-border, --cp-foreground-9, oklch(44% 0 0));
+	--button-border: var(
+		--color-action-border,
+		--cp-foreground-9,
+		oklch(44% 0 0)
+	);
 	--button-outline: var(--color-action-ring, --cp-background-9, oklch(77% 0 0));
 	--button-background: var(--color-action, --cp-foreground-2, oklch(18% 0 0));
 	--button-foreground: var(

@@ -22,9 +22,12 @@ export function AppHeader(props: HeaderProps) {
 			<NavLink data-slot="header-brand" href="/" class="text-lead">
 				Astro Web
 			</NavLink>
-			<nav data-slot="header-nav" class="flex-bar gap-nav-2">
+			<nav data-slot="header-nav" class="flex-bar gap-nav-4">
 				<NavLink href="/about" class="hover:underline">
 					About
+				</NavLink>
+				<NavLink href="/blog" class="hover:underline">
+					Blog
 				</NavLink>
 			</nav>
 		</Header>

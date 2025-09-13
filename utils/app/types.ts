@@ -1,4 +1,4 @@
-import type { Env as BaseEnv } from '@configs/env';
+import type { Env as BaseEnv } from "@configs/env";
 
 export type Env = BaseEnv & Record<string, unknown>;
 

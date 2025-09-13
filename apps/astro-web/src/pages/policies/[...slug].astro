@@ -1,0 +1,36 @@
+---
+import { getCollection, getEntry, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+
+import Layout from "~/layouts/app.astro";
+
+export const getStaticPaths = (async () => {
+	const legalEntries = await getCollection("legal");
+	return legalEntries.map((entry) => ({
+		params: { slug: entry.id },
+	}));
+}) satisfies GetStaticPaths;
+
+// Get the legal document using getEntry()
+const { slug } = Astro.params;
+const entry = await getEntry("legal", slug);
+
+if (!entry) {
+	return Astro.redirect("/404");
+}
+
+const { Content } = await render(entry);
+const { title, description } = entry.data;
+---
+
+<Layout seo={{ title, description }}>
+	<main class="flex-box layout-container py-layout-2 gap-layout-1 grow break-words">
+		<header>
+			<h1 class="title">{title}</h1>
+			{description && <p class="text-lead mt-4">{description}</p>}
+		</header>
+		<article class="prose prose-sm max-w-none">
+			<Content />
+		</article>
+	</main>
+</Layout>

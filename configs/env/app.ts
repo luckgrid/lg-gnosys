@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 // App environment variables configured for each app and used alongside various packages and services.
 
@@ -6,73 +6,73 @@ export type AppEnv = z.infer<typeof appEnvSchema>;
 
 export const appEnvSchema = z.object({
   // App Metadata
-  APP_NAME: z.string().optional().default('LG Gnosys App'),
-  APP_SHORTNAME: z.string().optional().default('Gnosys App'),
+  APP_NAME: z.string().optional().default("LG Gnosys App"),
+  APP_SHORTNAME: z.string().optional().default("Gnosys App"),
   APP_TITLE: z
     .string()
     .optional()
     .default(
-      'A fully accessible, responsive, scalable, framework agnostic web app'
+      "A fully accessible, responsive, scalable, framework agnostic web app"
     ),
   APP_SUBTITLE: z
     .string()
     .optional()
     .default(
-      'LG Gnosys lets you build a feature rich, web and native platform, and own all your products and services in one place.'
+      "LG Gnosys lets you build a feature rich, web and native platform, and own all your products and services in one place."
     ),
   APP_DESCRIPTION: z
     .string()
     .optional()
     .default(
-      'This app was developed with LG Gnosys, a powerful web and native app production platform for handling all [product, business, client] needs. Launch your ideas without worry using LG Gnosys as your fully [scalable, accesible, responsive], framework agnostic, digital product development platform.'
+      "This app was developed with LG Gnosys, a powerful web and native app production platform for handling all [product, business, client] needs. Launch your ideas without worry using LG Gnosys as your fully [scalable, accesible, responsive], framework agnostic, digital product development platform."
     ),
-  APP_LOCALE: z.string().optional().default('en-US'),
+  APP_LOCALE: z.string().optional().default("en-US"),
   // App Assets
-  APP_LOGO: z.string().optional().default('/assets/logos/logo.svg'),
-  APP_IMAGE: z.string().optional().default('/assets/images/banner.svg'),
+  APP_LOGO: z.string().optional().default("/assets/logos/logo.svg"),
+  APP_IMAGE: z.string().optional().default("/assets/images/banner.svg"),
   APP_APPLE_ICON: z
     .string()
     .optional()
-    .default('/assets/icons/apple-touch-icon.png'),
+    .default("/assets/icons/apple-touch-icon.png"),
   APP_APPLE_ICON_SIZES: z.string().optional(),
-  APP_FAVICON: z.string().optional().default('/assets/icons/favicon.svg'),
+  APP_FAVICON: z.string().optional().default("/assets/icons/favicon.svg"),
   APP_FAVICON_SIZES: z.string().optional(),
   APP_MANIFEST_ICON: z
     .string()
     .optional()
-    .default('/assets/icons/app-manifest.png'),
-  APP_MANIFEST_ICON_SIZES: z.string().optional().default('192x192,512x512'),
+    .default("/assets/icons/app-manifest.png"),
+  APP_MANIFEST_ICON_SIZES: z.string().optional().default("192x192,512x512"),
   // App Colors
-  APP_COLOR_BACKGROUND: z.string().optional().default('#ffffff'),
-  APP_COLOR_THEME: z.string().optional().default('#ffffff'),
+  APP_COLOR_BACKGROUND: z.string().optional().default("#ffffff"),
+  APP_COLOR_THEME: z.string().optional().default("#ffffff"),
   // App Viewport Colors
-  APP_COLOR_DARK: z.string().optional().default('#000000'),
-  APP_COLOR_LIGHT: z.string().optional().default('#ffffff'),
-  APP_COLOR_SCHEME: z.string().optional().default('dark light'),
+  APP_COLOR_DARK: z.string().optional().default("#000000"),
+  APP_COLOR_LIGHT: z.string().optional().default("#ffffff"),
+  APP_COLOR_SCHEME: z.string().optional().default("dark light"),
   // App Author - In case of multiple authors, modify authors property inside app config (or metadata) file
-  APP_AUTHOR_NAME: z.string().optional().default('Luckgrid Inc'),
+  APP_AUTHOR_NAME: z.string().optional().default("Luckgrid Inc"),
   APP_AUTHOR_EMAIL: z.string().optional(),
-  APP_AUTHOR_ICON: z.string().optional().default('/assets/icons/author.svg'),
-  APP_AUTHOR_HOSTNAME: z.string().optional().default('www'),
-  APP_AUTHOR_DOMAIN: z.string().optional().default('luckgrid.net'),
+  APP_AUTHOR_ICON: z.string().optional().default("/assets/icons/author.svg"),
+  APP_AUTHOR_HOSTNAME: z.string().optional().default("www"),
+  APP_AUTHOR_DOMAIN: z.string().optional().default("luckgrid.net"),
   // App Organization
   APP_ORG_NAME: z.string().optional(),
   APP_ORG_EMAIL: z.string().optional(),
   APP_ORG_PHONE: z.string().optional(),
   APP_ORG_ICON: z.string().optional(),
-  APP_ORG_HOSTNAME: z.string().optional().default('www'),
+  APP_ORG_HOSTNAME: z.string().optional().default("www"),
   APP_ORG_DOMAIN: z.string().optional(),
   // App Options
-  APP_MODE: z.enum(['countdown', 'maintenance']).optional(),
+  APP_MODE: z.enum(["countdown", "maintenance"]).optional(),
   APP_STATUS: z
-    .enum(['archive', 'dev', 'live', 'preview'])
+    .enum(["archive", "dev", "live", "preview"])
     .optional()
-    .default('dev'),
+    .default("dev"),
   // App DNS
   APP_URL: z.string().optional(),
   APP_HOSTNAME: z.string().optional(),
-  APP_DOMAIN: z.string().optional().default('luckgrid.app'),
-  APP_PRODUCTION_HOSTNAME: z.string().optional().default('www'),
+  APP_DOMAIN: z.string().optional().default("luckgrid.app"),
+  APP_PRODUCTION_HOSTNAME: z.string().optional().default("www"),
   APP_PRODUCTION_DOMAIN: z.string().optional(),
 });
 

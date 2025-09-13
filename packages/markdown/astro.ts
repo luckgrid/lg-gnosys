@@ -1,52 +1,37 @@
-import { rehypeHeadingIds } from '@astrojs/markdown-remark';
-import {
-  transformerMetaHighlight,
-  transformerNotationDiff,
-} from '@shikijs/transformers';
-import type { AstroUserConfig } from 'astro';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypeExternalLinks from 'rehype-external-links';
-import rehypePrettyCode from 'rehype-pretty-code';
-import rehypeUnwrapImages from 'rehype-unwrap-images';
-import remarkDirective from 'remark-directive';
+import { type RehypePlugin, rehypeHeadingIds } from "@astrojs/markdown-remark";
+import rehypePlugins from "@lib/markdown/rehype/plugins";
+import remarkPlugins from "@lib/markdown/remark/plugins";
+import { remarkReadingTime } from "@lib/markdown/remark/reading-time";
+import type { AstroUserConfig } from "astro";
 
-// TODO:
-// - Add custom remark plugins - https://github.com/chrismwilliams/astro-theme-cactus/tree/main/src/plugins
-// - separate plugins into separate modules to reuse with other framework integrations
-
-const markdown: AstroUserConfig<never, never, never>['markdown'] = {
+const markdown: AstroUserConfig<never, never, never>["markdown"] = {
   syntaxHighlight: false,
-  rehypePlugins: [
-    rehypeHeadingIds,
-    [
-      rehypeAutolinkHeadings,
-      { behavior: 'wrap', properties: { className: ['not-prose'] } },
-    ],
-    [
-      rehypeExternalLinks,
-      {
-        rel: ['noreferrer', 'noopener'],
-        target: '_blank',
-      },
-    ],
-    [
-      rehypePrettyCode,
-      {
-        theme: {
-          light: 'rose-pine-dawn',
-          dark: 'rose-pine',
-        },
+  rehypePlugins: [rehypeHeadingIds, ...(rehypePlugins as RehypePlugin[])],
+  remarkPlugins: [
+    ...remarkPlugins,
+    remarkReadingTime((readingTime, data) => {
+      const astroData = data as {
+        astro?: { frontmatter?: Record<string, unknown> };
+      };
 
-        transformers: [transformerNotationDiff(), transformerMetaHighlight()],
-      },
-    ],
-    rehypeUnwrapImages,
+      // Ensure astro object exists before accessing frontmatter
+      if (!astroData.astro) {
+        astroData.astro = {};
+      }
+
+      if (!astroData.astro.frontmatter) {
+        astroData.astro.frontmatter = {};
+      }
+
+      astroData.astro.frontmatter.readingTime = readingTime.text;
+      astroData.astro.frontmatter.readingTimeMinutes = readingTime.minutes;
+      astroData.astro.frontmatter.wordCount = readingTime.words;
+    }),
   ],
-  remarkPlugins: [remarkDirective],
   remarkRehype: {
-    footnoteBackContent: '⤴',
+    footnoteBackContent: "⤴",
     footnoteLabelProperties: {
-      className: [''],
+      className: [""],
     },
   },
 };

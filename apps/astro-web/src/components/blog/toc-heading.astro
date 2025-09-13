@@ -1,0 +1,31 @@
+---
+import { cn } from "@utils/ui";
+
+import type { TocItem } from "~/utils/toc";
+
+interface Props {
+	heading: TocItem;
+	class?: string;
+}
+
+const {
+	class: className,
+	heading: { children, depth, slug, text },
+} = Astro.props;
+---
+
+<li class={cn("flex-box gap-nav-2", depth <= 2 ? "ms-box-7" : "ms-box-4", className)}>
+	<a
+		class={cn("hover:text-accent", depth <= 2 ? "text-label" : "text-caption")}
+		href={`#${slug}`}><span aria-hidden="true" class="me-box-1">#</span>{text}</a
+	>
+	{
+		!!children.length && (
+			<ol class="flex-box gap-nav-1">
+				{children.map((subheading) => (
+					<Astro.self heading={subheading} />
+				))}
+			</ol>
+		)
+	}
+</li>

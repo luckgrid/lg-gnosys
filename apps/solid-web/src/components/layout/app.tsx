@@ -25,7 +25,7 @@ function AppHeader(props: AppHeaderProps) {
 			<NavLink data-slot="header-brand" href="/" class="text-lead">
 				Solid Web
 			</NavLink>
-			<nav data-slot="header-nav" class="flex-bar gap-nav-2">
+			<nav data-slot="header-nav" class="flex-bar gap-nav-4">
 				<NavLink href="/about" class="hover:underline">
 					About
 				</NavLink>

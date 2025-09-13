@@ -1,6 +1,6 @@
-import { appEnvRuntime, appEnvSchema } from '@configs/env/app';
-import { infraEnvRuntime, infraEnvSchema } from '@configs/env/infra';
-import { z } from 'zod';
+import { appEnvRuntime, appEnvSchema } from "@configs/env/app";
+import { infraEnvRuntime, infraEnvSchema } from "@configs/env/infra";
+import { z } from "zod";
 
 export type Env = z.infer<typeof envSchema>;
 

@@ -1,5 +1,5 @@
-import { Base, Meta, MetaProvider, Title } from '@solidjs/meta';
-import type { JSX } from 'solid-js';
+import { Base, Meta, MetaProvider, Title } from "@solidjs/meta";
+import type { JSX } from "solid-js";
 
 export type SeoProps = {
   title?: string;

@@ -1,0 +1,25 @@
+---
+import { cn } from "@utils/ui";
+import type { MarkdownHeading } from "astro";
+
+import TOCHeading from "~/components/blog/toc-heading.astro";
+import { generateToc } from "~/utils/toc";
+
+interface Props {
+	headings: MarkdownHeading[];
+	class?: string;
+}
+
+const { headings, class: className = "bg-background" } = Astro.props;
+
+const toc = generateToc(headings);
+---
+
+<details open class={cn("flex-box gap-box-3 py-box-3", className)}>
+	<summary class="title marker:text-muted hover:marker:text-accent cursor-pointer user-select-none text-lead">Table of Contents</summary>
+	<nav class="md:w-full">
+		<ol class="flex-box gap-nav-3">
+			{toc.map((heading) => <TOCHeading heading={heading} />)}
+		</ol>
+	</nav>
+</details>

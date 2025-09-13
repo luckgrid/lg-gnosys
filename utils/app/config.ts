@@ -1,5 +1,5 @@
-import { getBaseUrl } from '@utils/app';
-import type { Env } from '@utils/app/types';
+import { getBaseUrl } from "@utils/app";
+import type { Env } from "@utils/app/types";
 
 // Base app config type
 export type AppConfig = {

@@ -1,22 +1,97 @@
 :root {
 	/* Fluid Action Spacing */
 	@supports (padding: clamp(1rem, 1vw, 1rem)) {
-		--fs-action-1: clamp(0.0938rem, 0.0721rem + 0.0721vw, 0.1875rem); /* 1.5px → 3px */
-		--fs-action-2: clamp(0.1875rem, 0.1442rem + 0.1442vw, 0.375rem); /* 3px → 6px */
-		--fs-action-3: clamp(0.375rem, 0.3317rem + 0.1442vw, 0.5625rem); /* 6px → 9px */
-		--fs-action-4: clamp(0.5625rem, 0.5192rem + 0.1442vw, 0.75rem); /* 9px → 12px */
+		--fs-action-1: clamp(
+			0.0938rem,
+			0.0721rem +
+			0.0721vw,
+			0.1875rem
+		); /* 1.5px → 3px */
+		--fs-action-2: clamp(
+			0.1875rem,
+			0.1442rem +
+			0.1442vw,
+			0.375rem
+		); /* 3px → 6px */
+		--fs-action-3: clamp(
+			0.375rem,
+			0.3317rem +
+			0.1442vw,
+			0.5625rem
+		); /* 6px → 9px */
+		--fs-action-4: clamp(
+			0.5625rem,
+			0.5192rem +
+			0.1442vw,
+			0.75rem
+		); /* 9px → 12px */
 		--fs-action-5: clamp(0.75rem, 0.6923rem + 0.1923vw, 1rem); /* 12px → 16px */
-		--fs-action-6: clamp(1rem, 0.9567rem + 0.1442vw, 1.1875rem); /* 16px → 19px */
-		--fs-action-7: clamp(1.1875rem, 1.1442rem + 0.1442vw, 1.375rem); /* 19px → 22px */
-		--fs-action-8: clamp(1.375rem, 1.3173rem + 0.1923vw, 1.625rem); /* 22px → 26px */
-		--fs-action-9: clamp(1.625rem, 1.5817rem + 0.1442vw, 1.8125rem); /* 26px → 29px */
-		--fs-action-10: clamp(1.8125rem, 1.7692rem + 0.1442vw, 2rem); /* 29px → 32px */
-		--fs-action-11: clamp(2rem, 1.9567rem + 0.1442vw, 2.1875rem); /* 32px → 35px */
-		--fs-action-12: clamp(2.1875rem, 2.1442rem + 0.1442vw, 2.375rem); /* 35px → 38px */
-		--fs-action-13: clamp(2.375rem, 2.3317rem + 0.1442vw, 2.5625rem); /* 38px → 41px */
-		--fs-action-14: clamp(2.5625rem, 2.5192rem + 0.1442vw, 2.75rem); /* 41px → 44px */
-		--fs-action-15: clamp(2.75rem, 2.7067rem + 0.1442vw, 2.9375rem); /* 44px → 47px */
-		--fs-action-16: clamp(2.9375rem, 2.8942rem + 0.1442vw, 3.125rem); /* 47px → 50px */
+		--fs-action-6: clamp(
+			1rem,
+			0.9567rem +
+			0.1442vw,
+			1.1875rem
+		); /* 16px → 19px */
+		--fs-action-7: clamp(
+			1.1875rem,
+			1.1442rem +
+			0.1442vw,
+			1.375rem
+		); /* 19px → 22px */
+		--fs-action-8: clamp(
+			1.375rem,
+			1.3173rem +
+			0.1923vw,
+			1.625rem
+		); /* 22px → 26px */
+		--fs-action-9: clamp(
+			1.625rem,
+			1.5817rem +
+			0.1442vw,
+			1.8125rem
+		); /* 26px → 29px */
+		--fs-action-10: clamp(
+			1.8125rem,
+			1.7692rem +
+			0.1442vw,
+			2rem
+		); /* 29px → 32px */
+		--fs-action-11: clamp(
+			2rem,
+			1.9567rem +
+			0.1442vw,
+			2.1875rem
+		); /* 32px → 35px */
+		--fs-action-12: clamp(
+			2.1875rem,
+			2.1442rem +
+			0.1442vw,
+			2.375rem
+		); /* 35px → 38px */
+		--fs-action-13: clamp(
+			2.375rem,
+			2.3317rem +
+			0.1442vw,
+			2.5625rem
+		); /* 38px → 41px */
+		--fs-action-14: clamp(
+			2.5625rem,
+			2.5192rem +
+			0.1442vw,
+			2.75rem
+		); /* 41px → 44px */
+		--fs-action-15: clamp(
+			2.75rem,
+			2.7067rem +
+			0.1442vw,
+			2.9375rem
+		); /* 44px → 47px */
+		--fs-action-16: clamp(
+			2.9375rem,
+			2.8942rem +
+			0.1442vw,
+			3.125rem
+		); /* 47px → 50px */
 	}
 
 	/* Fluid Action Spacing Fallback */

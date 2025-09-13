@@ -1,4 +1,4 @@
-import type { Env } from '@utils/app/types';
+import type { Env } from "@utils/app/types";
 
 // App theme color type
 export type ThemeColor = {
@@ -9,7 +9,7 @@ export type ThemeColor = {
 // Generate a theme color using provided color and color scheme params
 export function generateThemeColor(
   color: string,
-  colorScheme: 'light' | 'dark'
+  colorScheme: "light" | "dark"
 ): ThemeColor {
   return {
     media: `(prefers-color-scheme: ${colorScheme})`,
@@ -31,10 +31,10 @@ export function getColors(env: Env) {
 export function getThemeColor(env: Env): ThemeColor[] {
   return [
     ...(env.APP_COLOR_LIGHT
-      ? [generateThemeColor(env.APP_COLOR_LIGHT, 'light')]
+      ? [generateThemeColor(env.APP_COLOR_LIGHT, "light")]
       : []),
     ...(env.APP_COLOR_DARK
-      ? [generateThemeColor(env.APP_COLOR_DARK, 'dark')]
+      ? [generateThemeColor(env.APP_COLOR_DARK, "dark")]
       : []),
   ];
 }

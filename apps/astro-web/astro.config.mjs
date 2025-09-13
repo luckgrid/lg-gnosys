@@ -21,7 +21,7 @@ export default defineConfig({
 	},
 	site: baseUrl,
 	integrations: [icon(), mdx(), robots(), sitemap(), solid()],
-	prefetch: true,
+	prefetch: false,
 	markdown,
 	vite: {
 		// @ts-expect-error

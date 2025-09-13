@@ -305,15 +305,42 @@
 	@supports (color: light-dark(white, black)) {
 		/* Backgrounds */
 		--cp-background-0: light-dark(var(--cp-white), var(--cp-black));
-		--cp-background-1: light-dark(var(--cp-light-gray-0), var(--cp-dark-gray-0));
-		--cp-background-2: light-dark(var(--cp-light-gray-1), var(--cp-dark-gray-1));
-		--cp-background-3: light-dark(var(--cp-light-gray-2), var(--cp-dark-gray-2));
-		--cp-background-4: light-dark(var(--cp-light-gray-3), var(--cp-dark-gray-3));
-		--cp-background-5: light-dark(var(--cp-light-gray-4), var(--cp-dark-gray-4));
-		--cp-background-6: light-dark(var(--cp-light-gray-5), var(--cp-dark-gray-5));
-		--cp-background-7: light-dark(var(--cp-light-gray-6), var(--cp-dark-gray-6));
-		--cp-background-8: light-dark(var(--cp-light-gray-7), var(--cp-dark-gray-7));
-		--cp-background-9: light-dark(var(--cp-light-gray-8), var(--cp-dark-gray-8));
+		--cp-background-1: light-dark(
+			var(--cp-light-gray-0),
+			var(--cp-dark-gray-0)
+		);
+		--cp-background-2: light-dark(
+			var(--cp-light-gray-1),
+			var(--cp-dark-gray-1)
+		);
+		--cp-background-3: light-dark(
+			var(--cp-light-gray-2),
+			var(--cp-dark-gray-2)
+		);
+		--cp-background-4: light-dark(
+			var(--cp-light-gray-3),
+			var(--cp-dark-gray-3)
+		);
+		--cp-background-5: light-dark(
+			var(--cp-light-gray-4),
+			var(--cp-dark-gray-4)
+		);
+		--cp-background-6: light-dark(
+			var(--cp-light-gray-5),
+			var(--cp-dark-gray-5)
+		);
+		--cp-background-7: light-dark(
+			var(--cp-light-gray-6),
+			var(--cp-dark-gray-6)
+		);
+		--cp-background-8: light-dark(
+			var(--cp-light-gray-7),
+			var(--cp-dark-gray-7)
+		);
+		--cp-background-9: light-dark(
+			var(--cp-light-gray-8),
+			var(--cp-dark-gray-8)
+		);
 		--cp-background-10: light-dark(
 			var(--cp-light-gray-9),
 			var(--cp-dark-gray-9)
@@ -325,15 +352,42 @@
 
 		/* Foregrounds */
 		--cp-foreground-0: light-dark(var(--cp-black), var(--cp-white));
-		--cp-foreground-1: light-dark(var(--cp-dark-gray-0), var(--cp-light-gray-0));
-		--cp-foreground-2: light-dark(var(--cp-dark-gray-1), var(--cp-light-gray-1));
-		--cp-foreground-3: light-dark(var(--cp-dark-gray-2), var(--cp-light-gray-2));
-		--cp-foreground-4: light-dark(var(--cp-dark-gray-3), var(--cp-light-gray-3));
-		--cp-foreground-5: light-dark(var(--cp-dark-gray-4), var(--cp-light-gray-4));
-		--cp-foreground-6: light-dark(var(--cp-dark-gray-5), var(--cp-light-gray-5));
-		--cp-foreground-7: light-dark(var(--cp-dark-gray-6), var(--cp-light-gray-6));
-		--cp-foreground-8: light-dark(var(--cp-dark-gray-7), var(--cp-light-gray-7));
-		--cp-foreground-9: light-dark(var(--cp-dark-gray-8), var(--cp-light-gray-8));
+		--cp-foreground-1: light-dark(
+			var(--cp-dark-gray-0),
+			var(--cp-light-gray-0)
+		);
+		--cp-foreground-2: light-dark(
+			var(--cp-dark-gray-1),
+			var(--cp-light-gray-1)
+		);
+		--cp-foreground-3: light-dark(
+			var(--cp-dark-gray-2),
+			var(--cp-light-gray-2)
+		);
+		--cp-foreground-4: light-dark(
+			var(--cp-dark-gray-3),
+			var(--cp-light-gray-3)
+		);
+		--cp-foreground-5: light-dark(
+			var(--cp-dark-gray-4),
+			var(--cp-light-gray-4)
+		);
+		--cp-foreground-6: light-dark(
+			var(--cp-dark-gray-5),
+			var(--cp-light-gray-5)
+		);
+		--cp-foreground-7: light-dark(
+			var(--cp-dark-gray-6),
+			var(--cp-light-gray-6)
+		);
+		--cp-foreground-8: light-dark(
+			var(--cp-dark-gray-7),
+			var(--cp-light-gray-7)
+		);
+		--cp-foreground-9: light-dark(
+			var(--cp-dark-gray-8),
+			var(--cp-light-gray-8)
+		);
 		--cp-foreground-10: light-dark(
 			var(--cp-dark-gray-9),
 			var(--cp-light-gray-9)

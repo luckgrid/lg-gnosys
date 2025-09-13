@@ -1,4 +1,4 @@
-import type { Env } from '@utils/app/types';
+import type { Env } from "@utils/app/types";
 
 /**
  * Get base URL from env with fallback to localhost if no domains are set
@@ -13,7 +13,7 @@ import type { Env } from '@utils/app/types';
  * ```
  */
 export function getBaseUrl(env: Partial<Env>): string {
-  if (env.NODE_ENV === 'production' && env.APP_PRODUCTION_DOMAIN) {
+  if (env.NODE_ENV === "production" && env.APP_PRODUCTION_DOMAIN) {
     return env.APP_PRODUCTION_HOSTNAME
       ? `https://${env.APP_PRODUCTION_HOSTNAME}.${env.APP_PRODUCTION_DOMAIN}`
       : `https://${env.APP_PRODUCTION_DOMAIN}`;
@@ -46,5 +46,5 @@ export function getBaseUrl(env: Partial<Env>): string {
  * ```
  */
 export function getEmail(domain?: string, handle?: string): string {
-  return domain ? `${handle ?? 'contact'}@${domain}` : '';
+  return domain ? `${handle ?? "contact"}@${domain}` : "";
 }

@@ -1,3 +1,4 @@
 {
-  "extends": "@configs/typescript/base.json"
+  "extends": "@configs/typescript/base.json",
+  "include": ["**/*.ts"]
 }

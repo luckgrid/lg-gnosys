@@ -25,7 +25,7 @@ This starter project leverages Turborepo to manage a monorepo structure that com
 
 - Prioritize developer experience by focusing on architecture, optimization, scalability, and AI integration.
 - Minimize black box abstractions by giving full control of the entire source code to the developer.
-- Rely only on field third party libraries, supported by flexible options for ejecting and replacing dependencies.
+- Rely only on field tested third party libraries, supported by flexible options for ejecting and replacing dependencies.
 - Support open source and collaborate with existing libraries and frameworks, striving to establish universal patterns.
 
 ### Features

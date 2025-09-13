@@ -1,15 +1,15 @@
 {
   "name": "lg-gnosys",
   "private": true,
-  "packageManager": "pnpm@10.14.0",
+  "packageManager": "pnpm@10.16.1",
   "engines": {
     "node": ">=22.11.0"
   },
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "ultracite lint",
-    "format": "ultracite format",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
     "clean": "git clean -xdf .turbo node_modules",
     "clean:i": "turbo run clean && rm -rf pnpm-lock.yaml && pnpm i"
   },
